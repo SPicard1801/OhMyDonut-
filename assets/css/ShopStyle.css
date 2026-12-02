@@ -8,6 +8,57 @@
     --secondary : #fcf2e1;
 }
 
+.main{
+    position: relative;
+}
+
+.popUp{
+    height: 40rem;
+    width: 40rem;
+    border-radius: 5rem;
+    background-color: blue;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translate(-50%, -20%);
+    z-index: 99;
+    transition: 0.5s;
+    transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.popUp--open {
+    bottom: 50%;
+    transform: translate(-50%, 50%);
+}
+
+.popUp__circle{
+    height: 10rem;
+    width: 10rem;
+    border-radius: 50rem;
+    background-color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon__check{
+    font-size: 6em;
+    color: white;
+}
+
+.return{
+    height: 3rem;
+    width: 15rem;
+    background-color: orange;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .shop{
     height: auto;
     min-height: calc(100vh - 10vh);

@@ -10,9 +10,18 @@
     <title>OhMyDonut!</title>
 </head>
 <body>
-    <main>
+    <main class="main">
+        <div id="adPopUp" class="popUp">
+            <div class="popUp__circle">
+                <ion-icon name="checkmark-outline" class="icon__check"></ion-icon>
+            </div>
+            <h2 class="popUp__text">Merci pour votre achat !</h2>
+            <div class="return" id="end">
+                <p>Débuter une nouvelle commande</p>
+            </div>
+        </div>
         <nav class="navbar"></nav>
-        <section class="shop">
+        <section class="shop" id="shop">
             <h1>Récapitulatif de mon panier</h1>
             <div class="shop__group">
                 <div class="shop__panier">
@@ -44,13 +53,13 @@
                             <p class="text__total">Total</p>
                             <p class="text__total"  id="total">-</p>
                         </div>
-                        <div class="price__validation">
+                        <div class="price__validation" id="validation">
                             <p>Valider</p>
                         </div>
                     </div>
                     <div class="shop__promo">
-                        <input type="text" placeholder="Code de réduction" class="code__input">
-                        <div class="code__validate">
+                        <input type="text" placeholder="Code de réduction" class="code__input" id="code">
+                        <div class="code__validate" id="validate">
                             <p>Valider</p>
                         </div>
                     </div>

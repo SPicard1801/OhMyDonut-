@@ -5,7 +5,7 @@
 
 :root{
     --primary : #e19aa6;
-    --secondary : #FAF0EA;
+    --secondary : #fcf2e1;
 }
 
 .shop{
@@ -22,7 +22,7 @@
     width: 75%;
     background-color: red;
     display: flex;
-    justify-content: space-between  ;
+    justify-content: space-between;
 }
 
 .shop__panier{
@@ -33,6 +33,94 @@
     border-radius:1rem;
     background-color: blue;
 }
+
+.etiquette{
+    height: auto;
+    width: 100%;
+    border-radius: 1rem;
+    background-color: aqua;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.etiquette__image{
+    height: 6rem;
+    width: 6rem;
+    margin: 1rem;
+    border-radius: 0.5rem;
+    background-color: yellow;
+}
+
+.etiquette__description{
+    height: 6rem;
+    width: 15rem;
+    background-color: orange;
+}
+
+.etiquette__number{
+    height: 6rem;
+    width: 15rem;
+    background-color: #e19aa6;
+}
+
+.etiquette__dustbin{
+    height: 2.5rem;
+    width: 2.5rem;
+    border-top-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    background-color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+.trash{
+    color: white;
+    font-size: 1.2em;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .shop__payment{
     height: auto;
@@ -54,22 +142,13 @@
     justify-content: space-evenly;
 }
 
-.price__product{
+.price__top{
     height: 2rem;
-    width: 100%;
+    width: calc(100% - 2rem);
     background-color: yellow;
-}
-
-.price__TVA{
-    height: 2rem;
-    width: 100%;
-    background-color: pink;
-}
-
-.price__livery{
-    height: 2rem;
-    width: 100%;
-    background-color: purple;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .price__separation{
@@ -80,47 +159,21 @@
 
 .price__total{
     height: 3rem;
-    width: 100%;
+    width: calc(100% - 2rem);
     background-color: goldenrod;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .price__validation{
     height: 2rem;
     width: 50%;
     background-color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .shop__promo{
     height: 5rem;

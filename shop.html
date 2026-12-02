@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/ShopStyle.css">
     <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
     <title>OhMyDonut!</title>
 </head>
 <body>
@@ -14,15 +16,37 @@
             <h1>Récapitulatif de mon panier</h1>
             <div class="shop__group">
                 <div class="shop__panier">
+                    <div class="etiquette" id="etiquette">
+                        <div class="etiquette__image"></div>
+                        <div class="etiquette__description"></div>
+                        <div class="etiquette__number"></div>
+                        <div class="etiquette__dustbin">
+                            <ion-icon name="trash-outline" class="trash" id="trash"></ion-icon>
+                        </div>
+                    </div>
                 </div>
                 <div class="shop__payment">
                     <div class="shop__price">
-                        <div class="price__product"></div>
-                        <div class="price__TVA"></div>
-                        <div class="price__livery"></div>
+                        <div class="price__top">
+                            <p class="text__top">Produits</p>
+                            <p class="text__top" id="product">-</p>
+                        </div>
+                        <div class="price__top">
+                            <p class="text__top">Dont TVA</p>
+                            <p class="text__top" id="tva">-</p>
+                        </div>
+                        <div class="price__top">
+                            <p class="text__top">Livraison</p>
+                            <p class="text__top" id="livery">-</p>
+                        </div>
                         <div class="price__separation"></div>
-                        <div class="price__total"></div>
-                        <div class="price__validation"></div>
+                        <div class="price__total">
+                            <p class="text__total">Total</p>
+                            <p class="text__total"  id="total">-</p>
+                        </div>
+                        <div class="price__validation">
+                            <p>Valider</p>
+                        </div>
                     </div>
                     <div class="shop__promo">
                         <input type="text" placeholder="Code de réduction" class="code__input">
@@ -34,5 +58,6 @@
             </div>
         </section>
     </main>
+    <script src="assets/js/ShopScript.js"></script>
 </body>
 </html>

@@ -6,10 +6,7 @@ triggers.forEach((trigger) => {
     });
 });
 
-
-
 const addtocartBtns = document.querySelectorAll('.product__button');
-
 addtocartBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
         const button = e.currentTarget;

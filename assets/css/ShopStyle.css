@@ -3,7 +3,146 @@
     padding: 0;
 }
 
+:root{
+    --primary : #e19aa6;
+    --secondary : #FAF0EA;
+}
+
 .shop{
     height: auto;
-    min-height: ;
+    min-height: calc(100vh - 10vh);
+    background-color: var(--secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.shop__group{
+    height: auto;
+    width: 75%;
+    background-color: red;
+    display: flex;
+    justify-content: space-between  ;
+}
+
+.shop__panier{
+    height: auto;
+    width: 60%;
+    padding: 2rem;
+    margin: 2rem;
+    border-radius:1rem;
+    background-color: blue;
+}
+
+.shop__payment{
+    height: auto;
+    width: 25%;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    margin: 2rem;
+    background-color: green;
+}
+
+.shop__price{
+    height: 15rem;
+    width: 100%;
+    background-color: white;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.price__product{
+    height: 2rem;
+    width: 100%;
+    background-color: yellow;
+}
+
+.price__TVA{
+    height: 2rem;
+    width: 100%;
+    background-color: pink;
+}
+
+.price__livery{
+    height: 2rem;
+    width: 100%;
+    background-color: purple;
+}
+
+.price__separation{
+    height: 0.1rem;
+    width: 100%;
+    background-color: black;
+}
+
+.price__total{
+    height: 3rem;
+    width: 100%;
+    background-color: goldenrod;
+}
+
+.price__validation{
+    height: 2rem;
+    width: 50%;
+    background-color: red;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.shop__promo{
+    height: 5rem;
+    width: 100%;
+    background-color: blue;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code__input{
+    height: 2rem;
+    border-radius: 0.5em;
+    border: none;
+}
+
+.code__validate{
+    height: 2rem;
+    width: 6rem;
+    background-color: yellow;
+    border-radius: 0.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

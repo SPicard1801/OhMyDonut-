@@ -13,10 +13,11 @@
 }
 
 .popUp{
-    height: 40rem;
-    width: 40rem;
+    height: 30rem;
+    width: 30rem;
     border-radius: 5rem;
-    background-color: blue;
+    border: solid var(--primary);
+    background-color: white;
     position: absolute;
     bottom: 100%;
     left: 50%;
@@ -39,7 +40,7 @@
     height: 10rem;
     width: 10rem;
     border-radius: 50rem;
-    background-color: red;
+    background-color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -53,7 +54,9 @@
 .return{
     height: 3rem;
     width: 15rem;
-    background-color: orange;
+    border-radius: 1rem;
+    padding: 1rem;
+    background-color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -85,7 +88,6 @@
     width: 60%;
     padding: 2rem;
     margin: 2rem;
-    margin-bottom: ;
     border: solid var(--primary);
     border-radius:1rem;
     background-color: white;
@@ -127,7 +129,7 @@
 
 .etiquette__number{
     height: 6rem;
-    width: 15rem;
+    width: 10rem;
     display: flex;
     align-items: center;
 }
@@ -142,10 +144,15 @@
 
 .number__zone{
     height: 3rem;
-    width: 3rem;
+    width: 2.85rem;
+    border-right: solid 0.1em;
     border-top-left-radius: 0.3rem;
     border-bottom-left-radius: 0.3rem;
-    background-color: blue;
+    color: var(--primary);
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .number__gestion{
@@ -168,7 +175,7 @@
 }
 
 .number__gestionDown{
-    height: 1.35rem;
+    height: 1.4rem;
     width: 1.85rem;
     border-top: solid 0.15em;
     border-left: solid 0.15em;
@@ -239,7 +246,7 @@
 
 .shop__payment{
     height: auto;
-    width: 25%;
+    width: 17rem;
     padding-left: 2rem;
     padding-right: 2rem;
     margin: 2rem;
@@ -327,4 +334,93 @@
     justify-content: center;
     align-items: center;
     color: white;
+}
+
+
+
+@media screen and (max-width : 1450px){
+    .shop__group{
+        width: 90%;
+    }
+}
+
+@media screen and (max-width : 1250px){
+    .shop__group{
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width : 1050px){
+    .etiquette__description{
+        width: auto;
+        margin-right: 2rem;
+    }
+}
+
+@media screen and (max-width : 800px){
+    .etiquette{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .etiquette__number{
+        width: 6rem;
+        display: flex;
+        justify-content: center;
+    }
+
+    .etiquette__description{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width : 600px){
+    .popUp{
+        height: 16rem;
+        width: 16rem;
+        border-radius: 3rem;
+    }
+
+    .popUp__circle{
+        height: 5rem;
+        width: 5rem;
+    }
+
+    .icon__check{
+        font-size: 3em;
+    }
+
+    .popUp__text{
+        font-family: 0.5em;
+    }
+
+    .return{
+        height: 1rem;
+        width: 10rem;
+    }
+}
+
+@media screen and (max-width : 450px){
+    .shop{
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width : 400px){
+    .shop__group{
+        width: 15rem;
+    }
+
+    .etiquette{
+        padding-bottom: 2rem;
+    }
+
+    .shop__title{
+        font-size: 1.5em;
+    }
 }

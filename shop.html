@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Liter&family=Permanent+Marker&display=swap" rel="stylesheet">
     <title>OhMyDonut!</title>
 </head>
-<body>
+<body class="main">
     <header class="header" id="header">
         <img class="logo" src="assets/img/logodonut.png" alt="logodonut">
         <nav class="navbar">
@@ -22,7 +22,7 @@
             <div class="navbar__cart"><ion-icon class="cart" name="cart-outline"></ion-icon></div>
         </nav>
     </header>
-    <main class="main">
+    <main>
         <div id="adPopUp" class="popUp">
             <div class="popUp__circle">
                 <ion-icon name="checkmark-outline" class="icon__check"></ion-icon>
@@ -43,7 +43,19 @@
                             <p class="liter-regular description">Saveur Fraise</p>
                             <p class="liter-regular description">Prix : 4€</p>
                         </div>
-                        <div class="etiquette__number"></div>
+                        <div class="etiquette__number">
+                            <div class="number">
+                                <div class="number__zone"></div>
+                                <div class="number__gestion">
+                                    <div class="number__gestionUp">
+                                        <p class="lilita-one-regular">+</p>
+                                    </div>
+                                    <div class="number__gestionDown">
+                                        <p class="lilita-one-regular">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="etiquette__dustbin">
                             <ion-icon name="trash-outline" class="trash" id="trash"></ion-icon>
                         </div>

@@ -128,7 +128,55 @@
 .etiquette__number{
     height: 6rem;
     width: 15rem;
-    background-color: red;
+    display: flex;
+    align-items: center;
+}
+
+.number{
+    height: 3rem;
+    width: 5rem;
+    border: solid var(--primary);
+    border-radius: 0.5rem;
+    display: flex;
+}
+
+.number__zone{
+    height: 3rem;
+    width: 3rem;
+    border-top-left-radius: 0.3rem;
+    border-bottom-left-radius: 0.3rem;
+    background-color: blue;
+}
+
+.number__gestion{
+    height: 3rem;
+    width: 2rem;
+    border-top-right-radius: 0.3rem;
+    border-bottom-right-radius: 0.3rem;
+}
+
+.number__gestionUp{
+    height: 1.35rem;
+    width: 1.85rem;
+    border-bottom: solid 0.15em;
+    border-left: solid 0.15em;
+    border-top-right-radius: 0.3rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.number__gestionDown{
+    height: 1.35rem;
+    width: 1.85rem;
+    border-top: solid 0.15em;
+    border-left: solid 0.15em;
+    border-bottom-right-radius: 0.3rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .etiquette__dustbin{

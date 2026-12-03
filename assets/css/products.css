@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Lilita+One&family=Liter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Lilita+One&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap');
 
 * {
     margin: 0;
@@ -11,7 +11,7 @@
     --brown: #301509;
 }
 
-.kalam {
+.logo {
     font-family: "Kalam", cursive;
     font-weight: 700;
     font-style: normal;
@@ -24,8 +24,9 @@
 }
 
 .text {
-    font-family: "Liter", sans-serif;
-    font-weight: 400;
+    font-family: "Literata", serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
     font-style: normal;
 }
 
@@ -60,7 +61,7 @@
 
 .products__filter {
     align-self: flex-start;
-    margin-left: 8%;
+    margin-left: 13%;
     display: flex;
 }
 
@@ -182,27 +183,33 @@
 
 .product {
     box-sizing: border-box;
-    width: 25rem;
+    width: 100%;
     height: 25rem;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     transition: 0.3s;
+    background-color: var(--pink);
 }
 
 .product:hover {
     transform: scale(1.05);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     border: 2px solid var(--brown);
+    cursor: pointer;
+}
+
+.product__description {
+    font-size: 1.5rem;
 }
 
 .product__button {
+    padding: 10px 1.25rem;
+    font-size: 1rem;
     background-color: var(--pink);
     color: white;
     border: none;
     border-radius: 5px;
-    padding: 10px 1.25rem;
-    font-size: 1rem;
     cursor: pointer;
     transition: 0.3s;
 }

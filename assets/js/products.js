@@ -41,3 +41,32 @@ productImg.forEach((img) => {
         window.location.href = "../../poprose.html";
     })
 })
+
+const filterBtn = document.getElementById('menu02');
+const filterPrice = document.getElementById('filter-price');
+const filterPack = document.getElementById('filter-pack');
+const filterMenu = document.querySelectorAll('.filter__menu');
+const upArrow = document.getElementById('up-arrow');
+const donuts = document.querySelectorAll('#donut');
+const donutsContainer = document.querySelectorAll('.products');
+
+filterBtn.addEventListener('click', () => {
+    filterMenu.forEach((menu) => {
+        menu.classList.toggle('nodisplay');
+        menu.classList.toggle('right');
+    });
+});
+
+filterPrice.addEventListener('click', function() {
+    upArrow.classList.toggle('rotate');
+    donutsContainer.forEach((container) => {
+        container.classList.toggle('reverse');
+    });
+});
+
+filterPack.addEventListener('click', function() {
+    filterPack.classList.toggle('filter__pack--clicked');
+    donuts.forEach((donut) => {
+        donut.classList.toggle('nodisplay');
+    });
+});

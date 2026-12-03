@@ -384,6 +384,9 @@ a {
 }
 
 @media (max-width:900px) {
+    .item {
+        margin-left: 5rem;
+    }
     .product__container>div {
         flex-direction: column;
     }
@@ -394,6 +397,9 @@ a {
 }
 
 @media (max-width:600px) {
+    .item {
+        margin-left: 1.25rem;
+    }
     .product__title {
         font-size: 3rem;
     }

@@ -43,13 +43,7 @@ productImg.forEach((img) => {
 })
 
 const filterBtn = document.getElementById('menu02');
-const filterPrice = document.getElementById('filter-price');
-const filterPack = document.getElementById('filter-pack');
 const filterMenu = document.querySelectorAll('.filter__menu');
-const upArrow = document.getElementById('up-arrow');
-const donuts = document.querySelectorAll('#donut');
-const donutsContainer = document.querySelectorAll('.products');
-
 filterBtn.addEventListener('click', () => {
     filterMenu.forEach((menu) => {
         menu.classList.toggle('nodisplay');
@@ -57,13 +51,23 @@ filterBtn.addEventListener('click', () => {
     });
 });
 
-filterPrice.addEventListener('click', function() {
+const upArrow = document.getElementById('up-arrow');
+const productsList = document.querySelector('.products');
+let ascending = true;
+const filterPrice = document.getElementById('filter-price');
+filterPrice.addEventListener('click', () => {
+    const cards = [...productsList.querySelectorAll('.product__container')];
+    cards
+        .sort((a, b) => ascending
+            ? Number(a.dataset.price) - Number(b.dataset.price)
+            : Number(b.dataset.price) - Number(a.dataset.price))
+        .forEach((card) => productsList.appendChild(card));
+    ascending = !ascending;
     upArrow.classList.toggle('rotate');
-    donutsContainer.forEach((container) => {
-        container.classList.toggle('reverse');
-    });
 });
 
+const filterPack = document.getElementById('filter-pack');
+const donuts = document.querySelectorAll('#donut');
 filterPack.addEventListener('click', function() {
     filterPack.classList.toggle('filter__pack--clicked');
     donuts.forEach((donut) => {

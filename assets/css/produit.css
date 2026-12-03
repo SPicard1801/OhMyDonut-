@@ -7,7 +7,7 @@
 }
 
 * {
-    margin: 0
+    margin: 0;
 }
 
 .back {
@@ -96,6 +96,6 @@
 .down {
     height: 25rem;
     width: 100%;
-    background-color: antiquewhite;
+    background-color: #fff2df
 
 }

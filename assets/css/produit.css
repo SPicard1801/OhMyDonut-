@@ -75,9 +75,6 @@
     height: 9rem;
     width: 40rem;
     background-color: #E19AA6;
-    display: flex;
-    justify-content: left;
-    align-items: center;
     font-size: 6rem;
     color: #FAF0EA;
 }
@@ -86,16 +83,39 @@
     height: 10rem;
     width: 40rem;
     background-color: #E19AA6;
-    display: flex;
-    justify-content: left;
-    align-items: center;
     color: #FAF0EA;
-    font-family: "Lilita One", sans-serif;
 }
 
 .down {
     height: 25rem;
     width: 100%;
     background-color: #fff2df
+}
 
+@media screen and (max-width:1060px) {
+    .top {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 50rem;
+    }
+
+    .right>p {
+        text-align: center;
+        width: 100%;
+    }
+
+    .right {
+        width: 75%;
+    }
+}
+
+@media screen and (max-width:685px) {
+    .right {
+        width: 90%;
+    }
+
+    .titre {
+        font-size: 4rem;
+    }
 }

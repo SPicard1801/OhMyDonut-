@@ -34,12 +34,15 @@
     width: 18rem;
     margin: 1rem;
     border-radius: 3rem;
-    background-image: url(../img/donutpub.jpg);
+    background-color: #e19aa6;
+    background-image: url(../img/donutpub.png);
     background-position: 56% 25%;
+    background-size: 200%;
 }
 
-.pub__texte{
-    background-color: #e19aa6;
+.pub__content{
+    display: flex;
+    flex-direction: column;
 }
 
 .pub__titre {
@@ -54,7 +57,37 @@
 }
 
 .pub__p {
-    font-size: 15px;
+    font-size: 14px;
     background-color: #e19aa6;
     color: #fcf2e1;
+}
+
+.pub__btn {
+    width: 10rem;
+    height: 2rem;
+    border-radius: 2rem;
+    background-color: #fcf2e1;
+    align-self: self-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn__profiter:hover{
+    color: #e19aa6;
+}
+
+.main {
+    background-image: url(../img/donutmain.png);
+    background-size: auto 50%;
+    animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+  0% {
+    background-position: center 0%;
+  }
+  100% {
+    background-position: center 100%;
+  }
 }

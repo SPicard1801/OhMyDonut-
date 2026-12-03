@@ -4,30 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/ShopStyle.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Liter&family=Permanent+Marker&display=swap" rel="stylesheet">
     <title>OhMyDonut!</title>
 </head>
 <body>
+    <header class="header" id="header">
+        <img class="logo" src="assets/img/logodonut.png" alt="logodonut">
+        <nav class="navbar">
+            <div class="navbar__btn"><a class="lilita-one-regular textbtn" href="index.html">Accueil</a></div>
+            <div class="navbar__btn"><a class="lilita-one-regular textbtn">Boutique</a></div>
+            <div class="navbar__btn"><a class="lilita-one-regular textbtn" id="Promo">Promo !!!</a></div>
+            <div class="navbar__cart"><ion-icon class="cart" name="cart-outline"></ion-icon></div>
+        </nav>
+    </header>
     <main class="main">
         <div id="adPopUp" class="popUp">
             <div class="popUp__circle">
                 <ion-icon name="checkmark-outline" class="icon__check"></ion-icon>
             </div>
-            <h2 class="popUp__text">Merci pour votre achat !</h2>
+            <h2 class="popUp__text liter-regular">Merci pour votre achat !</h2>
             <div class="return" id="end">
-                <p>Débuter une nouvelle commande</p>
+                <p class="liter-regular">Débuter une nouvelle commande</p>
             </div>
         </div>
-        <nav class="navbar"></nav>
         <section class="shop" id="shop">
-            <h1>Récapitulatif de mon panier</h1>
+            <h1 class="lilita-one-regular shop__title">Récapitulatif de mon panier</h1>
             <div class="shop__group">
                 <div class="shop__panier">
                     <div class="etiquette" id="etiquette">
                         <div class="etiquette__image"></div>
-                        <div class="etiquette__description"></div>
+                        <div class="etiquette__description">
+                            <p class="lilita-one-regular">Pop Rose</p>
+                            <p class="liter-regular description">Saveur Fraise</p>
+                            <p class="liter-regular description">Prix : 4€</p>
+                        </div>
+                        <div class="etiquette__number"></div>
+                        <div class="etiquette__dustbin">
+                            <ion-icon name="trash-outline" class="trash" id="trash"></ion-icon>
+                        </div>
+                    </div>
+                    <div class="etiquette" id="etiquette">
+                        <div class="etiquette__image"></div>
+                        <div class="etiquette__description">
+                            <p class="lilita-one-regular">Pop Rose</p>
+                        </div>
                         <div class="etiquette__number"></div>
                         <div class="etiquette__dustbin">
                             <ion-icon name="trash-outline" class="trash" id="trash"></ion-icon>
@@ -37,30 +62,30 @@
                 <div class="shop__payment">
                     <div class="shop__price">
                         <div class="price__top">
-                            <p class="text__top">Produits</p>
-                            <p class="text__top" id="product">-</p>
+                            <p class="liter-regular">Produits</p>
+                            <p class="liter-regular" id="product">-</p>
                         </div>
                         <div class="price__top">
-                            <p class="text__top">Dont TVA</p>
-                            <p class="text__top" id="tva">-</p>
+                            <p class="liter-regular">Dont TVA</p>
+                            <p class="liter-regular" id="tva">-</p>
                         </div>
                         <div class="price__top">
-                            <p class="text__top">Livraison</p>
-                            <p class="text__top" id="livery">-</p>
+                            <p class="liter-regular">Livraison</p>
+                            <p class="liter-regular" id="livery">-</p>
                         </div>
                         <div class="price__separation"></div>
                         <div class="price__total">
-                            <p class="text__total">Total</p>
-                            <p class="text__total"  id="total">-</p>
+                            <p class="text__total lilita-one-regular">Total</p>
+                            <p class="text__total lilita-one-regular"  id="total">-</p>
                         </div>
                         <div class="price__validation" id="validation">
-                            <p>Valider</p>
+                            <p class="liter-regular">Valider</p>
                         </div>
                     </div>
                     <div class="shop__promo">
                         <input type="text" placeholder="Code de réduction" class="code__input" id="code">
                         <div class="code__validate" id="validate">
-                            <p>Valider</p>
+                            <p class="liter-regular">Valider</p>
                         </div>
                     </div>
                 </div>

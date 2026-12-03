@@ -35,11 +35,13 @@ let end = document.getElementById('end')
 
 
 validation.addEventListener('click', function(){
+    document.getElementById('header').style.opacity = 0.2
     document.getElementById('shop').style.opacity = 0.2
     displayPopup()
 })
 
 end.addEventListener('click', function(){
+    document.getElementById('header').style.opacity = 1
     document.getElementById('shop').style.opacity = 1
     displayPopup()
 })

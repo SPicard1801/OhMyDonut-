@@ -66,12 +66,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-around;
+}
+
+.shop__title{
+    margin-top: 5rem;
 }
 
 .shop__group{
     height: auto;
     width: 75%;
-    background-color: red;
     display: flex;
     justify-content: space-between;
 }
@@ -81,15 +85,19 @@
     width: 60%;
     padding: 2rem;
     margin: 2rem;
+    margin-bottom: ;
+    border: solid var(--primary);
     border-radius:1rem;
-    background-color: blue;
+    background-color: white;
 }
 
 .etiquette{
     height: auto;
     width: 100%;
+    margin-bottom: 1rem;
     border-radius: 1rem;
-    background-color: aqua;
+    border: solid var(--primary);
+    background-color: white;
     display: flex;
     align-items: center;
     position: relative;
@@ -100,27 +108,35 @@
     width: 6rem;
     margin: 1rem;
     border-radius: 0.5rem;
-    background-color: yellow;
+    background-image: url('../img/fraise.png');
+    background-size: 6rem;
 }
 
 .etiquette__description{
     height: 6rem;
     width: 15rem;
-    background-color: orange;
+    padding-left: 1rem;
+    background-color: white;
+    font-size: 1.4em;
+}
+
+.description{
+    font-size: 0.7em;
+    margin-top: 0.3rem;
 }
 
 .etiquette__number{
     height: 6rem;
     width: 15rem;
-    background-color: #e19aa6;
+    background-color: red;
 }
 
 .etiquette__dustbin{
     height: 2.5rem;
     width: 2.5rem;
     border-top-left-radius: 1rem;
-    border-bottom-right-radius: 1rem;
-    background-color: red;
+    border-bottom-right-radius: 0.7rem;
+    background-color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -179,13 +195,16 @@
     padding-left: 2rem;
     padding-right: 2rem;
     margin: 2rem;
-    background-color: green;
+    background-color: var(--secondary);
 }
 
 .shop__price{
     height: 15rem;
-    width: 100%;
+    width: calc(100% - 0.4rem);
+    margin-bottom: 2rem;
     background-color: white;
+    border: solid 0.2rem var(--primary);
+    box-shadow: 10px 10px 15px var(--primary);
     border-radius: 1rem;
     display: flex;
     flex-direction: column;
@@ -196,7 +215,7 @@
 .price__top{
     height: 2rem;
     width: calc(100% - 2rem);
-    background-color: yellow;
+    background-color: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -211,25 +230,34 @@
 .price__total{
     height: 3rem;
     width: calc(100% - 2rem);
-    background-color: goldenrod;
+    background-color: white;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
+.text__total{
+    font-size: 1.5em;
+}
+
 .price__validation{
     height: 2rem;
     width: 50%;
-    background-color: red;
+    background-color: var(--primary);
+    border-radius: 0.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: white;
 }
 
 .shop__promo{
-    height: 5rem;
-    width: 100%;
-    background-color: blue;
+    height: 2rem;
+    width: calc(100%-1rem);
+    padding: 1rem;
+    border-radius: 1rem;
+    border: solid var(--primary);
+    background-color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -237,16 +265,18 @@
 
 .code__input{
     height: 2rem;
+    width: 10rem;
     border-radius: 0.5em;
     border: none;
 }
 
 .code__validate{
     height: 2rem;
-    width: 6rem;
-    background-color: yellow;
+    width: 5rem;
+    background-color: var(--primary);
     border-radius: 0.5em;
     display: flex;
     justify-content: center;
     align-items: center;
+    color: white;
 }

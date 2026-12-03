@@ -1,0 +1,60 @@
+.lilita-one-regular {
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+
+.literata {
+  font-family: "Literata", serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.hero {
+    display: flex;
+    height: 90vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.pub{
+    height: 20rem;
+    width: 55rem;
+    border-radius: 3rem;
+    background-color: #e19aa6;
+    display: flex;
+    flex-direction: row;
+}
+
+.pub__img{
+    height: 18rem;
+    width: 18rem;
+    margin: 1rem;
+    border-radius: 3rem;
+    background-image: url(../img/donutpub.jpg);
+    background-position: 56% 25%;
+}
+
+.pub__texte{
+    background-color: #e19aa6;
+}
+
+.pub__titre {
+    font-size: 40px;
+    color:#fcf2e1 ;
+    margin: 1rem;
+    background-color: #e19aa6;
+}
+
+.pub__p {
+    margin: 1rem;
+}
+
+.pub__p {
+    font-size: 15px;
+    background-color: #e19aa6;
+    color: #fcf2e1;
+}

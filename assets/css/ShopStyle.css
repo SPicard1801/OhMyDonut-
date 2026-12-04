@@ -145,7 +145,6 @@
 .number__zone{
     height: 3rem;
     width: 2.85rem;
-    border-right: solid 0.1em;
     border-top-left-radius: 0.3rem;
     border-bottom-left-radius: 0.3rem;
     color: var(--primary);
@@ -163,9 +162,9 @@
 }
 
 .number__gestionUp{
-    height: 1.35rem;
-    width: 1.85rem;
-    border-bottom: solid 0.15em;
+    height: 1.44rem;
+    width: 2rem;
+    border-bottom: solid 0.075em;
     border-left: solid 0.15em;
     border-top-right-radius: 0.3rem;
     color: var(--primary);
@@ -175,9 +174,9 @@
 }
 
 .number__gestionDown{
-    height: 1.4rem;
-    width: 1.85rem;
-    border-top: solid 0.15em;
+    height: 1.44rem;
+    width: 2rem;
+    border-top: solid 0.075em;
     border-left: solid 0.15em;
     border-bottom-right-radius: 0.3rem;
     color: var(--primary);

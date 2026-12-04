@@ -312,7 +312,7 @@ a {
 
 @keyframes right {
     0% {
-        transform: translateX(-25%);
+        transform: translateX(-15%);
         opacity: 0;
     }
 

@@ -1,3 +1,5 @@
+
+
 .lilita-one-regular {
     font-family: "Lilita One", sans-serif;
     font-weight: 400;
@@ -23,6 +25,7 @@
 .pub{
     height: 20rem;
     width: 55rem;
+    margin: 1rem;
     border-radius: 3rem;
     background-color: #e19aa6;
     display: flex;
@@ -54,9 +57,6 @@
 
 .pub__p {
     margin: 1rem;
-}
-
-.pub__p {
     font-size: 14px;
     background-color: #e19aa6;
     color: #fcf2e1;
@@ -66,6 +66,7 @@
     width: 10rem;
     height: 2rem;
     border-radius: 2rem;
+    margin: 1rem;
     background-color: #fcf2e1;
     align-self: self-end;
     display: flex;
@@ -80,7 +81,7 @@
 .main {
     background-image: url(../img/donutmain.png);
     background-size: auto 50%;
-    animation: moveBackground 20s linear infinite;
+    animation: moveBackground 10s linear infinite;
 }
 
 @keyframes moveBackground {
@@ -91,3 +92,32 @@
     background-position: center 100%;
   }
 }
+
+@media (max-width: 900px) {
+    .pub {
+        justify-content: center;
+        align-items: center;
+        width: 40rem;
+    }
+    .pub__img {
+        display: none  ;
+    }   
+}
+
+@media  (max-width: 650px) {
+    .pub__titre {
+        font-size: 30px;
+    }
+
+    .pub__p{
+        font-size: 15px;
+    }
+
+    .pub__content{
+        align-items: center;
+    }
+
+    .pub{
+        height: auto    ;
+    }
+} 

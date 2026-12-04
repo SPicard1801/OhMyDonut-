@@ -60,7 +60,7 @@ filterPrice.addEventListener('click', () => {
 });
 
 const filterPack = document.getElementById('filter-pack');
-const donuts = document.querySelectorAll('#donut');
+const donuts = document.querySelectorAll('.donut');
 filterPack.addEventListener('click', function() {
     filterPack.classList.toggle('filter__pack--clicked');
     donuts.forEach((donut) => {

@@ -253,10 +253,6 @@ a {
     cursor: pointer;
 }
 
-.product__container[data-id="myrtille"] .product {
-    object-fit: cover;
-}
-
 .product__description {
     font-size: 1.5rem;
     text-align: center;

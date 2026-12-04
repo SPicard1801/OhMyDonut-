@@ -258,7 +258,7 @@ a {
     padding: 10px 1.25rem;
     font-size: 1rem;
     background-color: var(--pink);
-    color: white;
+    color: var(--cream);
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -267,7 +267,7 @@ a {
 
 .product__button.added {
     background-color: #301509;
-    color: white;
+    color: var(--cream);
     transform: scale(1.08);
 }
 

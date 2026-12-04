@@ -35,13 +35,6 @@ addtocartBtns.forEach((btn) => {
     });
 });
 
-const productImg = document.querySelectorAll('.product');
-productImg.forEach((img) => {
-    img.addEventListener('click', function() {
-        window.location.href = "../../poprose.html";
-    })
-})
-
 const filterBtn = document.getElementById('menu02');
 const filterMenu = document.querySelectorAll('.filter__menu');
 filterBtn.addEventListener('click', () => {

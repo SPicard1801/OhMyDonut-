@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OhMyDonut!</title>
+    <link rel="stylesheet" href="assets/css/products.css">
+</head>
+
+<body>
+    <main>
+        <section class="hero">
+            <h1 class="title brown product__title">Nos produits</h1>
+            <div class="text brown products__filter">
+                <div class="item">
+                    <button class="menu-trigger" id="menu02">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                <div id="filter-price" class="nodisplay filter__menu filter__price">Prix
+                    <ion-icon id="up-arrow" class="filter__arrow--up" name="arrow-up-outline"></ion-icon>
+                </div>
+                <div id="filter-pack" class="nodisplay filter__menu filter__pack">Boîtes</div>
+            </div>
+            <div class="products">
+                <article class="donut product__container" data-price="4">
+                    <img class="product" src="assets/img/fraise.png" alt="Donut à la fraise">
+                    <div>
+                        <p id="nomProduit" class="text brown product__description">Donut Fraise</p>
+                        <p id="prixProduit" class="text brown product__description">4€</p>
+                        <button class="text product__button" type="button">Ajouter au panier !</button>
+                    </div>
+                </article>
+                <article class="donut product__container" data-price="4">
+                    <img class="product" src="assets/img/chocolat.png" alt="Donut au chocolat">
+                    <div>
+                        <p id="nomProduit" class="text brown product__description">Donut Chocolat</p>
+                        <p id="prixProduit" class="text brown product__description">4€</p>
+                        <button class="text product__button" type="button">Ajouter au panier !</button>
+                    </div>
+                </article>
+                <article class="donut product__container" data-price="4">
+                    <img class="product" src="assets/img/myrtille.png" alt="Donut à la myrtille">
+                    <div>
+                        <p id="nomProduit" class="text brown product__description">Donut Myrtille</p>
+                        <p id="prixProduit" class="text brown product__description">4€</p>
+                        <button class="text product__button" type="button">Ajouter au panier !</button>
+                    </div>
+                </article>
+                <article class="donut product__container" data-price="4">
+                    <img class="product" src="assets/img/caramel.png" alt="Donut au caramel">
+                    <div>
+                        <p id="nomProduit" class="text brown product__description">Donut Caramel</p>
+                        <p id="prixProduit" class="text brown product__description">4€</p>
+                        <button class="text product__button" type="button">Ajouter au panier !</button>
+                    </div>
+                </article>
+                <article class="boite product__container" data-price="28">
+                    <img class="product" src="assets/img/boite-exclusive.png" alt="Pack de 6 donuts exclusifs">
+                    <div>
+                        <p id="nomProduit" class="text brown product__description">Boîte Exclusive</p>
+                        <p id="prixProduit" class="text brown product__description">28€</p>
+                        <button class="text product__button" type="button">Ajouter au panier !</button>
+                    </div>
+                </article>
+                <article class="donut product__container" data-price="4">
+                    <img class="product" src="assets/img/pistache.png" alt="Donut à la pistache">
+                    <div>
+                        <p id="nomProduit" class="text brown product__description">Donut Pistache</p>
+                        <p id="prixProduit" class="text brown product__description">4€</p>
+                        <button class="text product__button" type="button">Ajouter au panier !</button>
+                    </div>
+                </article>
+                <article class="donut product__container" data-price="4">
+                    <img class="product" src="assets/img/oreo.png" alt="Donut Oreo">
+                    <div>
+                        <p id="nomProduit" class="text brown product__description">Donut Oreo</p>
+                        <p id="prixProduit" class="text brown product__description">4€</p>
+                        <button class="text product__button" type="button">Ajouter au panier !</button>
+                    </div>
+                </article>
+                <article class="boite product__container" data-price="20">
+                    <img class="product" src="assets/img/boite.png" alt="Pack des 6 donuts en boutique">
+                    <div>
+                        <p id="nomProduit" class="text brown product__description">Boîte de 6</p>
+                        <p id="prixProduit" class="text brown product__description">20€</p>
+                        <button class="text product__button" type="button">Ajouter au panier !</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script src="assets/js/products.js"></script>
+</body>
+
+</html>

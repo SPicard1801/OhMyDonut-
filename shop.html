@@ -13,15 +13,6 @@
     <title>OhMyDonut!</title>
 </head>
 <body class="main">
-    <header class="header" id="header">
-        <img class="logo" src="assets/img/logodonut.png" alt="logodonut">
-        <nav class="navbar">
-            <div class="navbar__btn"><a class="lilita-one-regular textbtn" href="index.html">Accueil</a></div>
-            <div class="navbar__btn"><a class="lilita-one-regular textbtn">Boutique</a></div>
-            <div class="navbar__btn"><a class="lilita-one-regular textbtn" id="Promo">Promo !!!</a></div>
-            <div class="navbar__cart"><ion-icon class="cart" name="cart-outline"></ion-icon></div>
-        </nav>
-    </header>
     <main>
         <div id="adPopUp" class="popUp">
             <div class="popUp__circle">
@@ -29,7 +20,7 @@
             </div>
             <p class="popUp__text liter-regular">Merci pour votre achat !</p>
             <div class="return" id="end">
-                <p class="liter-regular">Nouvelle commande</p>
+                <p class="liter-regular new">Nouvelle commande</p>
             </div>
         </div>
         <section class="shop" id="shop">
@@ -39,7 +30,7 @@
                     <div class="etiquette" id="etiquette">
                         <div class="etiquette__image"></div>
                         <div class="etiquette__description">
-                            <p class="lilita-one-regular">Pop Rose</p>
+                            <p class="lilita-one-regular donut__name">Pop Rose</p>
                             <p class="liter-regular description">Saveur Fraise</p>
                             <p class="liter-regular description">Prix : 4€</p>
                         </div>
@@ -65,9 +56,25 @@
                     <div class="etiquette" id="etiquette">
                         <div class="etiquette__image"></div>
                         <div class="etiquette__description">
-                            <p class="lilita-one-regular">Pop Rose</p>
+                            <p class="lilita-one-regular donut__name">Pop Rose</p>
+                            <p class="liter-regular description">Saveur Fraise</p>
+                            <p class="liter-regular description">Prix : 4€</p>
                         </div>
-                        <div class="etiquette__number"></div>
+                        <div class="etiquette__number">
+                            <div class="number">
+                                <div class="number__zone">
+                                    <p class="lilita-one-regular">1</p>
+                                </div>
+                                <div class="number__gestion">
+                                    <div class="number__gestionUp">
+                                        <p class="lilita-one-regular">+</p>
+                                    </div>
+                                    <div class="number__gestionDown">
+                                        <p class="lilita-one-regular">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="etiquette__dustbin">
                             <ion-icon name="trash-outline" class="trash" id="trash"></ion-icon>
                         </div>

@@ -6,6 +6,19 @@
 :root{
     --primary : #e19aa6;
     --secondary : #fcf2e1;
+    --text__color : #301509;
+}
+
+.liter-regular {
+  font-family: "Literata", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.lilita-one-regular {
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 
 .main{
@@ -46,6 +59,10 @@
     justify-content: center;
 }
 
+.popUp__text{
+    color: var(--text__color);
+}
+
 .icon__check{
     font-size: 6em;
     color: white;
@@ -62,6 +79,10 @@
     justify-content: center;
 }
 
+.new{
+    color: white;
+}
+
 .shop{
     height: auto;
     min-height: calc(100vh - 10vh);
@@ -74,6 +95,7 @@
 
 .shop__title{
     margin-top: 5rem;
+    color: var(--text__color);
 }
 
 .shop__group{
@@ -122,9 +144,14 @@
     font-size: 1.4em;
 }
 
+.donut__name{
+    color: #301509;
+}
+
 .description{
     font-size: 0.7em;
     margin-top: 0.3rem;
+    color: var(--text__color);
 }
 
 .etiquette__number{
@@ -273,12 +300,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    color: var(--text__color);
 }
 
 .price__separation{
     height: 0.1rem;
     width: 100%;
-    background-color: black;
+    background-color: var(--primary);
 }
 
 .price__total{
@@ -288,6 +316,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    color: var(--text__color);
 }
 
 .text__total{

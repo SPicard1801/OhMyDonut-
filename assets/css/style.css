@@ -154,15 +154,15 @@ a {
     border: solid 5px var(--primary);
     position: absolute;
     top: -100%;
-    left: 13%;
-    transition: all 0.4s cubic-bezier(0.41, 1.35, 0.99, 0.98);
+    left: 50%;
+    transform: translateX(-50%);
+    transition: all 0.3s cubic-bezier(0.41, 1.35, 0.99, 0.98);
     display: flex;
     align-items: start;
 }
 
 .promopopup--open {
     top: 19%;
-    animation: bounce 0.5s linear;
 }
 
 .promopopup__img {
@@ -178,7 +178,6 @@ a {
     width: 33rem;
     margin: 1rem;
     border-radius: 2rem;
-    background-color: red;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -190,7 +189,30 @@ a {
 }
 
 .popup__p {
-    
+    font-size: 22px;
+    margin: 1rem;
+}
+
+.close__popup {
+    height: 3rem;
+    width: 15rem;
+    border-radius: 2rem;
+    margin: 2rem;
+    background-color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close__popup:hover{
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.close__txt {
+    font-size: 22px;
+    margin: 1rem;
+    user-select: none;
 }
 
 

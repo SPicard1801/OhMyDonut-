@@ -12,10 +12,10 @@ a {
     text-decoration: none;
 }
 
-:root{
-    --primary : #e19aa6;
-    --secondary : #fcf2e1;
-    --text__color : #301509;
+:root {
+    --primary: #e19aa6;
+    --secondary: #fcf2e1;
+    --text__color: #301509;
 }
 
 .lilita-one-regular {
@@ -30,7 +30,7 @@ a {
 }
 
 .header {
-    height: 10vh;
+    height: 4rem;
     width: 100%;
     background-color: #e19aa6;
     display: flex;
@@ -114,7 +114,11 @@ a {
     display: none;
 }
 
-.footer{
+main {
+    min-height: calc(100vh - 9rem);
+}
+
+.footer {
     height: 5rem;
     width: 100%;
     background-color: var(--primary);
@@ -123,23 +127,23 @@ a {
     justify-content: space-between;
 }
 
-.footer__nav{
+.footer__nav {
     display: flex;
 }
 
-.footer__nav--element{
+.footer__nav--element {
     margin-left: 2rem;
 }
 
-.footer__nav--element:hover{
+.footer__nav--element:hover {
     color: var(--secondary);
 }
 
-.licence{
+.licence {
     margin-right: 3rem;
 }
 
-.licence:hover{
+.licence:hover {
     color: var(--secondary);
 }
 
@@ -167,13 +171,13 @@ a {
 }
 
 @media (max-width : 750px) {
-    .footer{
+    .footer {
         height: 7rem;
         display: flex;
         flex-direction: column;
     }
 
-    .licence{
+    .licence {
         margin: 0;
     }
 }
@@ -207,10 +211,8 @@ a {
         width: 1.5rem;
     }
 
-    .menu__btn:hover{
+    .menu__btn:hover {
         color: #e19aa6;
     }
 
 }
-
-

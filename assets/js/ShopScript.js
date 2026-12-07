@@ -2,6 +2,14 @@ let product = document.getElementById("product").innerText
 let tva = document.getElementById("tva").innerText
 let livery = document.getElementById("livery").innerText
 let total = document.getElementById("total")
+let etiquette = document.getElementById('etiquette')
+let trash = document.getElementById('trash')
+let validation = document.getElementById('validation')
+let adPopUp = document.getElementById("adPopUp")
+let end = document.getElementById('end')
+let code = document.getElementById('code')
+let validate = document.getElementById('validate')
+
 
 function newValue(){
     if (product !== '-' && livery !== '-'){
@@ -21,39 +29,31 @@ function newValue(){
 newValue()
 
 
-let etiquette = document.getElementById('etiquette')
-let trash = document.getElementById('trash')
 
 trash.addEventListener('click', function(){
     etiquette.remove()
 })
 
 
-let validation = document.getElementById('validation')
-let adPopUp = document.getElementById("adPopUp")
-let end = document.getElementById('end')
 
 
 validation.addEventListener('click', function(){
     document.getElementById('header').style.opacity = 0.2
     document.getElementById('shop').style.opacity = 0.2
+    document.getElementById('footer').style.opacity = 0.2
     displayPopup()
 })
 
 end.addEventListener('click', function(){
     document.getElementById('header').style.opacity = 1
     document.getElementById('shop').style.opacity = 1
+    document.getElementById('footer').style.opacity = 1
     displayPopup()
 })
 
 function displayPopup() {
     adPopUp.classList.toggle('popUp--open');
 }
-
-
-
-let code = document.getElementById('code')
-let validate = document.getElementById('validate')
 
 validate.addEventListener('click', function(){
     if (code.value == 'OMD26'){

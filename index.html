@@ -23,26 +23,43 @@
         <nav class="navbar">
             <div class="navbar__btn"><a class="lilita-one-regular textbtn" href="index.html">Accueil</a></div>
             <div class="navbar__btn"><a class="lilita-one-regular textbtn" href="products.html">Boutique</a></div>
-            <div class="navbar__btn"><a class="lilita-one-regular textbtn" id="Promo">Promo !!!</a></div>
-            <div class="navbar__cart"><a href="shop.html"><ion-icon class="cart" name="cart-outline"></ion-icon></a></div>
+            <div class="navbar__btn">
+                <p class="lilita-one-regular textbtn" id="promobtn">Promo !!!</p>
+            </div>
+            <div class="navbar__cart"><a href="shop.html"><ion-icon class="cart" name="cart-outline"></ion-icon></a>
+            </div>
+            </div>
             <div class="navbar__menu"><ion-icon class="menu__btn" name="menu-outline"></ion-icon></div>
         </nav>
     </header>
-    <main class="main">
-        <section class="hero">
+    <div class="promopopup" id="promopopup">
+        <div class="promopopup__img">
+        </div>
+        <div class="promopopup__txt">
+            <p class="popup__titre lilita-one-regular">VOUS PENSIEZ RÉELLEMENT QUE L'ON AVAIT DES PROMOS ?</p>
+            <p class="popup__p">C'est le lancement du site, on à pas l'argent </p>
+
+        </div>
+
+    </div>
+    <main class="main" id="main">
+        <section class="hero" id="hero">
             <div class="pub">
                 <div class="pub__img"></div>
                 <div class="pub__content">
                     <p class="pub__titre lilita-one-regular">DES PROMOS RÉCCURENTES</p>
-                    <p class="pub__p literata">Chez OH MY DONUTS, faites-vous plaisir avec des produits faits mains !<br> <br>
+                    <p class="pub__p literata">Chez OH MY DONUTS, faites-vous plaisir avec des produits faits mains
+                        !<br> <br>
 
                         Tout au long de l'année, profitez de promotions régulières <br>
-                         sur une sélection de délicieux
+                        sur une sélection de délicieux
                         donuts. <br>
-                         Offres spéciales, réductions exclusives et petits prix <br>
-                         vous attendent pour satisfaire
+                        Offres spéciales, réductions exclusives et petits prix <br>
+                        vous attendent pour satisfaire
                         toutes vos envies sucrées !</p>
-                        <div class="pub__btn"><p class="btn__profiter lilita-one-regular">En profiter !</p></div>
+                    <div class="pub__btn">
+                        <p class="btn__profiter lilita-one-regular" id="profiter">En profiter !</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -58,5 +75,8 @@
     </footer>
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+    <script src="assets/js/homescript.js"></script>
+    <script src="assets/js/script.js"></script>
 </body>
+
 </html>

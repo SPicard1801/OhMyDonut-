@@ -12,10 +12,10 @@ a {
     text-decoration: none;
 }
 
-:root{
-    --primary : #e19aa6;
-    --secondary : #fcf2e1;
-    --text__color : #301509;
+:root {
+    --primary: #e19aa6;
+    --secondary: #fcf2e1;
+    --text__color: #301509;
 }
 
 .lilita-one-regular {
@@ -75,10 +75,12 @@ a {
 
 .textbtn {
     color: var(--text__color);
+    user-select: none;
 }
 
 .textbtn:hover {
     color: #e19aa6;
+    cursor: pointer;
 }
 
 .navbar__cart {
@@ -97,6 +99,7 @@ a {
     height: 1.5rem;
     width: 1.5rem;
     color: var(--text__color);
+    position: relative;
 }
 
 .cart:hover {
@@ -114,7 +117,7 @@ a {
     display: none;
 }
 
-.footer{
+.footer {
     height: 5rem;
     width: 100%;
     background-color: var(--primary);
@@ -123,24 +126,71 @@ a {
     justify-content: space-between;
 }
 
-.footer__nav{
+.footer__nav {
     display: flex;
 }
 
-.footer__nav--element{
+.footer__nav--element {
     margin-left: 2rem;
 }
 
-.footer__nav--element:hover{
+.footer__nav--element:hover {
     color: var(--secondary);
 }
 
-.licence{
+.licence {
     margin-right: 3rem;
 }
 
-.licence:hover{
+.licence:hover {
     color: var(--secondary);
+}
+
+.promopopup {
+    height: 35rem;
+    width: 70rem;
+    border-radius: 2rem;
+    background-color: var(--secondary);
+    border: solid 5px var(--primary);
+    position: absolute;
+    top: -100%;
+    left: 13%;
+    transition: all 0.4s cubic-bezier(0.41, 1.35, 0.99, 0.98);
+    display: flex;
+    align-items: start;
+}
+
+.promopopup--open {
+    top: 19%;
+    animation: bounce 0.5s linear;
+}
+
+.promopopup__img {
+    height: 33rem;
+    width: 33rem;
+    margin: 1rem;
+    border-radius: 2rem;
+    background-image: url(../img/sideeyes.jpg);
+}
+
+.promopopup__txt {
+    height: 33rem;
+    width: 33rem;
+    margin: 1rem;
+    border-radius: 2rem;
+    background-color: red;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.popup__titre {
+    font-size: 35px;
+    margin: 1rem;
+}
+
+.popup__p {
+    
 }
 
 
@@ -167,13 +217,13 @@ a {
 }
 
 @media (max-width : 750px) {
-    .footer{
+    .footer {
         height: 7rem;
         display: flex;
         flex-direction: column;
     }
 
-    .licence{
+    .licence {
         margin: 0;
     }
 }
@@ -207,10 +257,8 @@ a {
         width: 1.5rem;
     }
 
-    .menu__btn:hover{
+    .menu__btn:hover {
         color: #e19aa6;
     }
 
 }
-
-

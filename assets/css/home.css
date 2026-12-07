@@ -72,10 +72,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    user-select: none;
 }
 
-.btn__profiter:hover{
+.btn__profiter:hover{   
     color: #e19aa6;
+    cursor: pointer;
 }
 
 .main {
@@ -83,6 +85,8 @@
     background-size: auto 50%;
     animation: moveBackground 10s linear infinite;
 }
+
+
 
 @keyframes moveBackground {
   0% {

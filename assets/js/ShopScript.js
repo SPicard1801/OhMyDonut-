@@ -1,14 +1,17 @@
-let product = document.getElementById("product").innerText
-let tva = document.getElementById("tva").innerText
-let livery = document.getElementById("livery").innerText
-let total = document.getElementById("total")
-let etiquette = document.getElementById('etiquette')
-let trash = document.getElementById('trash')
-let validation = document.getElementById('validation')
-let adPopUp = document.getElementById("adPopUp")
-let end = document.getElementById('end')
-let code = document.getElementById('code')
-let validate = document.getElementById('validate')
+const product = document.getElementById("product").innerText
+const tva = document.getElementById("tva").innerText
+const livery = document.getElementById("livery").innerText
+const total = document.getElementById("total")
+const etiquette = document.getElementById('etiquette')
+const trash = document.getElementById('trash')
+const validation = document.getElementById('validation')
+const adPopUp = document.getElementById("adPopUp")
+const end = document.getElementById('end')
+const code = document.getElementById('code')
+const validate = document.getElementById('validate')
+const up = document.getElementById('up')
+const down = document.getElementById("down")
+const quantity = document.getElementById("quantity")
 
 
 function newValue(){
@@ -28,14 +31,9 @@ function newValue(){
 
 newValue()
 
-
-
 trash.addEventListener('click', function(){
     etiquette.remove()
 })
-
-
-
 
 validation.addEventListener('click', function(){
     document.getElementById('header').style.opacity = 0.2
@@ -62,3 +60,4 @@ validate.addEventListener('click', function(){
         console.log('hello');
     }
 })
+

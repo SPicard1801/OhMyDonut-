@@ -127,21 +127,12 @@
     position: relative;
 }
 
-.etiquette__image--Fraise{
+.etiquette__image{
     height: 6rem;
     width: 6rem;
     margin: 1rem;
     border-radius: 0.5rem;
-    background-image: url('../img/fraise.png');
-    background-size: 6rem;
-}
-
-.etiquette__image--Pistache{
-    height: 6rem;
-    width: 6rem;
-    margin: 1rem;
-    border-radius: 0.5rem;
-    background-image: url('../img/pistache.png');
+    background-image: none;
     background-size: 6rem;
     background-color: var(--primary);
 }

@@ -55,6 +55,7 @@ a {
 .navbar {
     height: 10vh;
     width: 37rem;
+    gap: 2rem;
     background-color: #e19aa6;
     display: flex;
     justify-content: space-between;
@@ -67,7 +68,6 @@ a {
     width: 10rem;
     border-radius: 2rem;
     background-color: #fcf2e1;
-    margin-left: 3rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -82,14 +82,15 @@ a {
 }
 
 .navbar__cart {
+    position: relative;
     height: 2rem;
-    width: 4rem;
+    width: 5rem;
     margin-right: 1rem;
-    margin-left: 1rem;
     border-radius: 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     background-color: #fcf2e1;
 }
 
@@ -103,6 +104,21 @@ a {
     color: #e19aa6;
 }
 
+.navbar__counter {
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    top: 5%;
+    left: 65%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 50%;
+    user-select: none;
+    background-color: var(--text__color);
+    color: var(--secondary);
+}
 
 .logo {
     height: 35px;
@@ -147,6 +163,11 @@ a {
 
 
 @media (max-width: 810px) {
+
+    .navbar {
+        justify-content: space-evenly;
+    }
+
     .navbar__btn {
         width: 6rem;
     }
@@ -167,6 +188,14 @@ a {
 }
 
 @media (max-width : 750px) {
+    .navbar__cart {
+        gap: 0;
+    }
+
+    .navbar__counter {
+        display: none;
+    }
+
     .footer{
         height: 7rem;
         display: flex;

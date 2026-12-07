@@ -14,7 +14,8 @@ addtocartBtns.forEach((btn) => {
         const item = {
             nom: product.querySelector('.product__name').textContent.trim(),
             prix: Number(product.querySelector('.product__price').textContent.replace(/[^\d,.-]/g, '').replace(',', '.')),
-            saveur: product.querySelector('.product__taste').textContent.trim()
+            saveur: product.querySelector('.product__taste').textContent.trim(),
+            image: product.querySelector('.product').src.replace(/^.*[\\\/]/, '')
         };
         const items = JSON.parse(localStorage.getItem('items') || '[]');
         items.push(item);

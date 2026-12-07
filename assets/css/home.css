@@ -17,7 +17,7 @@
 
 .hero {
     display: flex;
-    height: 90vh;
+    height: calc(90vh - 5rem);
     justify-content: center;
     align-items: center;
 }

@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Lilita+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap');
+
+.lilita-one-regular {
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.literata {
+  font-family: "Literata", serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+}
+* {
+    margin: 0;
+}
+
+.back {
+    height: 50rem;
+    width: 100%;
+    background-color: #E19AA6;
+
+}
+
+.top {
+    height: 60vh;
+    width: 100%;
+    background-color: #E19AA6;
+    display: flex;
+    position: relative;
+}
+
+.top::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 8rem;
+    background-size: cover;
+    background-image: url(../img/donutfond.png);
+}
+
+.left {
+    height: 30rem;
+    width: 50%;
+    background-color: #E19AA6(11, 90, 160);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ph {
+    height: 25rem;
+    width: 40rem;
+    background-color: #E19AA6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.donuts {
+    height: 25rem;
+    width: 25rem;
+    border-radius: 5rem;
+}
+
+.right {
+    height: 30rem;
+    width: 50%;
+    background-color: #E19AA6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.titre {
+    height: 9rem;
+    width: 40rem;
+    background-color: #E19AA6;
+    font-size: 6rem;
+    color: #FAF0EA;
+        font-family: "Lilita One", sans-serif;
+}
+.bloc-texte {
+    height: auto;
+    width: auto;
+    max-width: 40rem;
+    background-color: #E19AA6;
+}
+.texte {
+    background-color: #E19AA6;
+    color: #FAF0EA;
+    font-family: "Literata", serif;
+    font-size: 1.18em;
+}
+
+.product__button {
+    padding: 10px 1.25rem;
+    font-size: 1rem;
+    background-color: var(--secondary);
+    font-family: "Literata", serif;
+    margin-top: 2rem;
+    color: var(--cream);
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product__button.added {
+    background-color: #301509;
+    color: var(--cream);
+    transform: scale(1.08);
+}
+
+.product__button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.added {
+    animation: rebond 0.5s ease-in-out;
+}
+
+.down {
+    height: 27rem;
+    width: 100%;
+    background-color: #fff2df;
+}
+
+@media screen and (max-width:1060px) {
+    .top {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 50rem;
+    }
+
+    .right>p {
+        text-align: center;
+        width: 100%;
+    }
+
+    .right {
+        width: 75%;
+    }
+}
+
+@media screen and (max-width:685px) {
+    .right {
+        width: 90%;
+    }
+
+    .titre {
+        font-size: 4rem;
+    }
+}

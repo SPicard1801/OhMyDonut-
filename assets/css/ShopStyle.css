@@ -85,7 +85,7 @@
 
 .shop{
     height: auto;
-    min-height: calc(100vh - 10vh);
+    min-height: calc(100vh - 20.5vh);
     background-color: var(--secondary);
     display: flex;
     flex-direction: column;
@@ -127,13 +127,23 @@
     position: relative;
 }
 
-.etiquette__image{
+.etiquette__image--Fraise{
     height: 6rem;
     width: 6rem;
     margin: 1rem;
     border-radius: 0.5rem;
     background-image: url('../img/fraise.png');
     background-size: 6rem;
+}
+
+.etiquette__image--Pistache{
+    height: 6rem;
+    width: 6rem;
+    margin: 1rem;
+    border-radius: 0.5rem;
+    background-image: url('../img/pistache.png');
+    background-size: 6rem;
+    background-color: var(--primary);
 }
 
 .etiquette__description{

@@ -6,13 +6,13 @@ let total = document.getElementById("total")
 function newValue(){
     if (product !== '-' && livery !== '-'){
         result = parseFloat(product) + parseFloat(livery)
-        total.innerText = result
+        total.innerText = result + '€'
     }else if (product !== '-') {
         result = parseFloat(product)
-        total.innerText = result
+        total.innerText = result + '€'
     }else if (livery !== '-'){
         result = parseFloat(livery)
-        total.innerText = result
+        total.innerText = result + '€'
     }else{
         total.innerText = '-'
     }

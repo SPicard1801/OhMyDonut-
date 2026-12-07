@@ -12,6 +12,12 @@ a {
     text-decoration: none;
 }
 
+:root{
+    --primary : #e19aa6;
+    --secondary : #fcf2e1;
+    --text__color : #301509;
+}
+
 .lilita-one-regular {
     font-family: "Lilita One", sans-serif;
     font-weight: 400;
@@ -68,7 +74,7 @@ a {
 }
 
 .textbtn {
-    color: black;
+    color: var(--text__color);
 }
 
 .textbtn:hover {
@@ -90,6 +96,7 @@ a {
 .cart {
     height: 1.5rem;
     width: 1.5rem;
+    color: var(--text__color);
 }
 
 .cart:hover {
@@ -106,6 +113,37 @@ a {
 .navbar__menu {
     display: none;
 }
+
+.footer{
+    height: 5rem;
+    width: 100%;
+    background-color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer__nav{
+    display: flex;
+}
+
+.footer__nav--element{
+    margin-left: 2rem;
+}
+
+.footer__nav--element:hover{
+    color: var(--secondary);
+}
+
+.licence{
+    margin-right: 3rem;
+}
+
+.licence:hover{
+    color: var(--secondary);
+}
+
+
 
 
 @media (max-width: 810px) {
@@ -125,6 +163,18 @@ a {
 
     .textbtn {
         font-size: 14px;
+    }
+}
+
+@media (max-width : 750px) {
+    .footer{
+        height: 7rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .licence{
+        margin: 0;
     }
 }
 

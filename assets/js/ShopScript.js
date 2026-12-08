@@ -1,6 +1,7 @@
 const productValue = document.getElementById('product')
 const tvaValue = document.getElementById('tva')
 const liveryValue = document.getElementById('livery')
+const reduceValue = document.getElementById('reduce')
 const totalValue = document.getElementById('total')
 const total = document.getElementById("total")
 const etiquette = document.getElementById('etiquette')
@@ -13,11 +14,7 @@ const validate = document.getElementById('validate')
 const up = document.getElementById('up')
 const down = document.getElementById("down")
 const quantity = document.getElementById("quantity")
-
-let addition = 0
-let addTva = 0
-let addTotal = 0
-
+const shop__panier = document.getElementById('shop__panier');
 
 validation.addEventListener('click', function () {
     document.getElementById('header').style.opacity = 0.2
@@ -39,225 +36,180 @@ function displayPopup() {
 
 validate.addEventListener('click', function () {
     if (code.value == 'OMD26') {
-        console.log('coucou');
-    } else {
-        console.log('hello');
+        reduceValue.textContent = '-10%'
+    }else{
+        reduceValue.textContent = '-'
     }
+    calc()
 })
 
 let value = JSON.parse(localStorage.getItem('items'));
 
-console.log(value);
+/**
+ * Permet de créé un element et de l'intégré directement au DOM
+ * 
+ * @example
+ * const etiquette__image = createEl('div', etiquette, {
+ *  id: 'etiquette__image',
+ *  class: 'etiquette__image',
+ *  style: {
+ *      backgroundImage: `url('../assets/img/${el.image}')`,
+ *  }
+ * });
+ * 
+ * @param {string} name nom de la balise à crée
+ * @param {HTMLElement} parent element du DOM dans lequel ajouter le nouvel élément crée
+ * @param {object} data détails du nouvel élément HTML
+ * @returns {HTMLElement} element créé et aujouter au DOM
+ */
+function createEl(name, parent, data = {}) {
+    const el = document.createElement(name)
 
+    if (data.class) el.className = data.class;
+    if (data.id) el.id = data.id;
+    if (data.text) el.textContent = data.text;
 
-for (let i = 0; i < value.length; i++) {
-    const name = value[i].nom;
-    const prix = value[i].prix;
-    const saveur = value[i].saveur;
-    const image = value[i].image;
-    const quantite = value[i].quantite
-    addition += parseFloat(prix) * quantite
-    productValue.innerText = addition + '€'
-    addTva = addition * 0.055
-    tvaValue.innerText = addTva + "€"
+    if (data.style) {
+        for (const key in data.style) {
+            if (!Object.hasOwn(data.style, key)) continue;
+            el.style[key] = data.style[key];
+        }
+    }
+
+    parent.appendChild(el);
+    return el;
+}
+
+function display() {
+    shop__panier.innerHTML = "";
+    for (let i = 0; i < value.length; i++) {
+        const el = value[i];
+
+        const etiquette = createEl('div', shop__panier, {
+            id: 'etiquette', class: 'etiquette'
+        });
+
+        const etiquette__image = createEl('div', etiquette, {
+            id: 'etiquette__image',
+            class: 'etiquette__image',
+            style: {
+                backgroundImage: `url('../assets/img/${el.image}')`,
+            }
+        });
+
+        const etiquette__description = createEl('div', etiquette, { class: 'etiquette__description' })
+
+        const donutName = createEl('p', etiquette__description, { class: 'lilita-one-regular donut__name', text: el.nom });
+
+        const flavour = createEl('p', etiquette__description, {class : 'liter-regular description', text: el.saveur})
+        
+        const price = createEl('p', etiquette__description, {class: 'liter-regular description', text: 'Prix : '+el.prix+'€'})
+
+        const etiquette__number = createEl('div', etiquette, {class: 'etiquette__number'})
+
+        const number = createEl('div', etiquette__number, {class: 'number'})
+
+        const number__zone = createEl('div', number, {class: 'number__zone'})
+
+        const quantity = createEl('p', number__zone, {class: 'lilita-one-regular', id: `quantity__${el.name}`, text: el.quantite})
+
+        const number__gestion = createEl('div', number, {class: 'number__gestion'})
+
+        const number__gestionUp = createEl('div', number__gestion, {class: 'number__gestionUp', id: 'up'})
+        number__gestionUp.addEventListener('click', () => actionUp(i));
+
+        const more = createEl('p', number__gestionUp, {class: 'lilita-one-regular', text: '+'})
+
+        const number__gestionDown = createEl('div', number__gestion, {class: 'number__gestionDown', id:'down'})
+        number__gestionDown.addEventListener('click', () => actionDown(i))
+
+        const less = createEl('p', number__gestionDown, {class: 'lilita-one-regular', text: '-'})
+
+        const etiquette__dustbin = createEl('div', etiquette, {class: 'etiquette__dustbin', id: 'trash'})
+
+        const trash = document.createElement('ion-icon')
+        trash.setAttribute('name', 'trash-outline')
+        trash.className = 'trash'
+        trash.addEventListener('click', () => actionTrash(i))
+        etiquette__dustbin.appendChild(trash)
+    }
+}
+
+/**
+ * calcul le prix total des articles et l'affiche dans le panier
+ * @returns 
+ */
+function calc() {
+    if (value.length == 0) {
+        productValue.innerText = '-';
+        tvaValue.innerText = "-";
+        liveryValue.innerText = '-'
+        totalValue.innerText = '-'
+        return;
+    }
+
+    let addition = 0;
+    let nbr = 0;
+
+    for (const el of value) {
+        addition += parseFloat(el.prix) * el.quantite;
+        nbr += el.quantite
+    }
+
+    productValue.innerText = addition + '€';
+    tvaValue.innerText = addition * 0.055 + "€";
     if (addition <= 30) {
-        liveryValue.innerText = '2.30€'
-        addTotal = addition + 2.30 + '€'
-        totalValue.innerText = addTotal
+        liveryValue.innerText = '2.30€';
+        if (reduceValue.textContent == '-10%'){
+            totalValue.innerText = Number(((addition + 2.30)*0.9).toFixed(2)) + '€';
+        }else{
+            console.log(reduceValue.textContent)
+            totalValue.innerText = addition + 2.30 + '€';
+        }
     } else {
         liveryValue.innerText = 'Offerte'
-        totalValue.innerText = addition + '€'
+        if (reduceValue.textContent == '-10%'){
+            totalValue.innerText = addition*0.9 + '€';
+        }else{
+            totalValue.innerText = addition + '€';
+        }
     }
-    addArticle(name, prix, saveur, image, quantite)
+    document.getElementById('navbar__counter').textContent = nbr
+    localStorage.setItem('counter', JSON.stringify(nbr))
+}
+
+function save() {
+    localStorage.setItem('items', JSON.stringify(value));
 }
 
 
-// function test(el, className, parent, data = {}) {
-//     const etiquette__description = document.createElement(el)
-//     etiquette__description.className = className
-//     if (data.textContent) {
-//         etiquette__description.textContent = textContent;
-//     }
-//     parent.appendChild(etiquette__description)
-// }
+/**
+ * Ajoute +1 a la quantité d'un article
+ * @param {number} id id de l'article a modifier 
+ */
+function actionUp(id) {
+    value[id].quantite++;
+    display();
+    calc();
+    save();
+}
 
-function addArticle(name, prix, saveur, image, quantite) {
-    const shop__panier = document.getElementById('shop__panier')
+function actionDown(id) {
+    if (value[id].quantite > 1){
+        value[id].quantite--;
+        display();
+        calc();
+        save();
+    }
+}
 
-    const etiquette = document.createElement('div')
-    etiquette.className = 'etiquette'
-    etiquette.setAttribute('id', 'etiquette')
-    shop__panier.appendChild(etiquette)
-
-    const etiquette__image = document.createElement('div')
-    etiquette__image.className = 'etiquette__image'
-    etiquette__image.style.backgroundImage = `url('../assets/img/${image}')`
-    etiquette__image.setAttribute('id', 'etiquette__image')
-    etiquette.appendChild(etiquette__image)
-
-    const etiquette__description = document.createElement('div')
-    etiquette__description.className = 'etiquette__description'
-    etiquette.appendChild(etiquette__description)
-
-    // test('div', 'etiquette__description', etiquette, {
-
-    // });
-
-    const donutName = document.createElement('p')
-    donutName.className = 'lilita-one-regular donut__name'
-    donutName.textContent = name
-    etiquette__description.appendChild(donutName)
-
-    const flavour = document.createElement('p')
-    flavour.className = 'liter-regular description'
-    flavour.textContent = saveur
-    etiquette__description.appendChild(flavour)
-
-    const price = document.createElement('p')
-    price.className = 'liter-regular description'
-    price.textContent = 'Prix : ' + prix + '€'
-    etiquette__description.appendChild(price)
-
-    const etiquette__number = document.createElement('div')
-    etiquette__number.className = 'etiquette__number'
-    etiquette.appendChild(etiquette__number)
-
-    const number = document.createElement('div')
-    number.className = 'number'
-    etiquette__number.appendChild(number)
-
-    const number__zone = document.createElement('div')
-    number__zone.className = 'number__zone'
-    number.appendChild(number__zone)
-
-    const quantity = document.createElement('p')
-    quantity.className = 'lilita-one-regular'
-    quantity.setAttribute('id', `quantity__${name}`)
-    quantity.textContent = quantite
-    number__zone.appendChild(quantity)
-
-    const number__gestion = document.createElement('div')
-    number__gestion.className = 'number__gestion'
-    number.appendChild(number__gestion)
-
-    const number__gestionUp = document.createElement('div')
-    number__gestionUp.className = 'number__gestionUp'
-    number__gestionUp.setAttribute('id', 'up')
-    number__gestionUp.addEventListener('click', function () {
-        for (let i = 0; i < value.length; i++) {
-            if (value[i].nom == name) {
-                quantite = quantite + 1
-                value[i].quantite = quantite
-                let counter = parseFloat(localStorage.getItem('counter'))
-                counter++
-                localStorage.setItem('counter', JSON.stringify(counter))
-                localStorage.setItem('items', JSON.stringify(value))
-                document.getElementById(`quantity__${name}`).textContent = quantite
-                document.getElementById('navbar__counter').textContent = counter
-                let addProduct = parseFloat(document.getElementById('product').innerText)
-                addProduct += prix
-                productValue.textContent = addProduct + '€'
-                tvaValue.textContent = addProduct * 0.055 + '€'
-                if (addProduct <= 30) {
-                    liveryValue.innerText = '2.30€'
-                    addTotal = addProduct + 2.30 + '€'
-                    totalValue.innerText = addTotal
-                } else {
-                    liveryValue.innerText = 'Offerte'
-                    totalValue.innerText = addProduct + '€'
-                }
-            }
-        }
-    })
-    number__gestion.appendChild(number__gestionUp)
-
-    const more = document.createElement('p')
-    more.className = 'lilita-one-regular'
-    more.textContent = '+'
-    number__gestionUp.appendChild(more)
-
-    const number__gestionDown = document.createElement('div')
-    number__gestionDown.className = 'number__gestionDown'
-    number__gestionDown.setAttribute('id', 'down')
-    number__gestionDown.addEventListener('click', function () {
-        if (quantite > 1) {
-            for (let i = 0; i < value.length; i++) {
-                if (value[i].nom == name) {
-                    quantite = quantite - 1
-                    value[i].quantite = quantite
-                    let counter = parseFloat(localStorage.getItem('counter'))
-                    counter--
-                    localStorage.setItem('counter', JSON.stringify(counter))
-                    localStorage.setItem('items', JSON.stringify(value))
-                    document.getElementById(`quantity__${name}`).textContent = quantite
-                    document.getElementById('navbar__counter').textContent = counter
-                    let addProduct = parseFloat(document.getElementById('product').innerText)
-                    addProduct -= prix
-                    productValue.textContent = addProduct + '€'
-                    tvaValue.textContent = addProduct * 0.055 + '€'
-                    if (addProduct <= 30) {
-                        liveryValue.innerText = '2.30€'
-                        addTotal = addProduct + 2.30 + '€'
-                        totalValue.innerText = addTotal
-                    } else {
-                        liveryValue.innerText = 'Offerte'
-                        totalValue.innerText = addProduct + '€'
-                    }
-                }
-            }
-        }
-    })
-    number__gestion.appendChild(number__gestionDown)
-
-    const less = document.createElement('p')
-    less.className = 'lilita-one-regular'
-    less.textContent = '-'
-    number__gestionDown.appendChild(less)
-
-    const etiquette__dustbin = document.createElement('div')
-    etiquette__dustbin.className = 'etiquette__dustbin'
-    etiquette__dustbin.setAttribute('id', 'trash')
-    etiquette.appendChild(etiquette__dustbin)
-
-    const trash = document.createElement('ion-icon')
-    trash.setAttribute('name', 'trash-outline')
-    trash.className = 'trash'
-    trash.addEventListener('click', function () {
-        etiquette.remove()
-        let items = JSON.parse(localStorage.getItem('items'));
-        let counter = localStorage.getItem('counter')
-        for (let i = 0; i < items.length; i++) {
-            if (items[i].nom === name) {
-                items.splice(i, 1);
-                counter = counter - quantite;
-                break;
-            }
-        }
-        addition -= parseFloat(prix) * quantite
-        addTva = addition * 0.055
-        if (addition <= 30) {
-            liveryValue.innerText = '2.30€'
-            addTotal = addition + 2.30 + '€'
-            totalValue.innerText = addTotal
-        } else {
-            liveryValue.innerText = 'Offerte'
-            totalValue.innerText = addition + '€'
-        }
-        if (addition == 0) {
-            productValue.innerText = '-'
-            tvaValue.innerText = '-'
-            liveryValue.innerText = '-'
-            totalValue.innerText = '-'
-        } else {
-            productValue.innerText = addition + '€'
-            tvaValue.innerText = addTva + '€'
-        }
-        document.getElementById('navbar__counter').textContent = counter
-        localStorage.setItem('items', JSON.stringify(items));
-        localStorage.setItem('counter', counter)
-    })
-    etiquette__dustbin.appendChild(trash)
+function actionTrash(id) {
+    value.splice(id, 1);
+    display();
+    calc();
+    save();
 }
 
 
-
+display()
+calc();

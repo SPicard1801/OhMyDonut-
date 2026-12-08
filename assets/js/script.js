@@ -1,12 +1,10 @@
 const addtocartBtns = document.querySelectorAll('.product__button');
 const counter = document.querySelector(".navbar__counter");
 let count = Number(localStorage.getItem('counter')) || 0;
-
 if (counter && count > 0) {
     counter.classList.remove('nodisplay');
     counter.textContent = count;
 }
-
 addtocartBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
         const button = e.currentTarget;

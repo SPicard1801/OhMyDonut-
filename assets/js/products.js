@@ -38,3 +38,11 @@ filterPack.addEventListener('click', function() {
         donut.classList.toggle('nodisplay');
     });
 });
+
+const description = document.querySelectorAll('.product')
+description.forEach((product) => {
+    product.addEventListener('click',function(){
+        const id = product.src.replace(/^.*[\\\/]/, '').replace(/\.png$/i, '');
+        window.location.href = `description.html?id=${id}`
+    })
+});

@@ -19,14 +19,14 @@ let addTva = 0
 let addTotal = 0
 
 
-validation.addEventListener('click', function(){
+validation.addEventListener('click', function () {
     document.getElementById('header').style.opacity = 0.2
     document.getElementById('shop').style.opacity = 0.2
     document.getElementById('footer').style.opacity = 0.2
     displayPopup()
 })
 
-end.addEventListener('click', function(){
+end.addEventListener('click', function () {
     document.getElementById('header').style.opacity = 1
     document.getElementById('shop').style.opacity = 1
     document.getElementById('footer').style.opacity = 1
@@ -37,10 +37,10 @@ function displayPopup() {
     adPopUp.classList.toggle('popUp--open');
 }
 
-validate.addEventListener('click', function(){
-    if (code.value == 'OMD26'){
+validate.addEventListener('click', function () {
+    if (code.value == 'OMD26') {
         console.log('coucou');
-    }else{
+    } else {
         console.log('hello');
     }
 })
@@ -50,26 +50,36 @@ let value = JSON.parse(localStorage.getItem('items'));
 console.log(value);
 
 
-for (let i = 0; i < value.length; i++){
+for (let i = 0; i < value.length; i++) {
     const name = value[i].nom;
     const prix = value[i].prix;
     const saveur = value[i].saveur;
     const image = value[i].image;
     const quantite = value[i].quantite
     addition += parseFloat(prix) * quantite
-    productValue.innerText= addition + '€'
-    addTva = addition*0.055
+    productValue.innerText = addition + '€'
+    addTva = addition * 0.055
     tvaValue.innerText = addTva + "€"
-    if (addition <= 30){
+    if (addition <= 30) {
         liveryValue.innerText = '2.30€'
         addTotal = addition + 2.30 + '€'
         totalValue.innerText = addTotal
-    }else{
+    } else {
         liveryValue.innerText = 'Offerte'
         totalValue.innerText = addition + '€'
     }
     addArticle(name, prix, saveur, image, quantite)
 }
+
+
+// function test(el, className, parent, data = {}) {
+//     const etiquette__description = document.createElement(el)
+//     etiquette__description.className = className
+//     if (data.textContent) {
+//         etiquette__description.textContent = textContent;
+//     }
+//     parent.appendChild(etiquette__description)
+// }
 
 function addArticle(name, prix, saveur, image, quantite) {
     const shop__panier = document.getElementById('shop__panier')
@@ -88,6 +98,10 @@ function addArticle(name, prix, saveur, image, quantite) {
     const etiquette__description = document.createElement('div')
     etiquette__description.className = 'etiquette__description'
     etiquette.appendChild(etiquette__description)
+
+    // test('div', 'etiquette__description', etiquette, {
+
+    // });
 
     const donutName = document.createElement('p')
     donutName.className = 'lilita-one-regular donut__name'
@@ -118,7 +132,7 @@ function addArticle(name, prix, saveur, image, quantite) {
 
     const quantity = document.createElement('p')
     quantity.className = 'lilita-one-regular'
-    quantity.setAttribute('id', 'quantity')
+    quantity.setAttribute('id', `quantity__${name}`)
     quantity.textContent = quantite
     number__zone.appendChild(quantity)
 
@@ -129,13 +143,31 @@ function addArticle(name, prix, saveur, image, quantite) {
     const number__gestionUp = document.createElement('div')
     number__gestionUp.className = 'number__gestionUp'
     number__gestionUp.setAttribute('id', 'up')
-    number__gestionUp.addEventListener('click', function(){
+    number__gestionUp.addEventListener('click', function () {
         for (let i = 0; i < value.length; i++) {
             if (value[i].nom == name) {
-                value[i].quantite++;
+                quantite = quantite + 1
+                value[i].quantite = quantite
+                let counter = parseFloat(localStorage.getItem('counter'))
+                counter++
+                localStorage.setItem('counter', JSON.stringify(counter))
+                localStorage.setItem('items', JSON.stringify(value))
+                document.getElementById(`quantity__${name}`).textContent = quantite
+                document.getElementById('navbar__counter').textContent = counter
+                let addProduct = parseFloat(document.getElementById('product').innerText)
+                addProduct += prix
+                productValue.textContent = addProduct + '€'
+                tvaValue.textContent = addProduct * 0.055 + '€'
+                if (addProduct <= 30) {
+                    liveryValue.innerText = '2.30€'
+                    addTotal = addProduct + 2.30 + '€'
+                    totalValue.innerText = addTotal
+                } else {
+                    liveryValue.innerText = 'Offerte'
+                    totalValue.innerText = addProduct + '€'
+                }
             }
         }
-        document.getElementById(number__gestionUp).textContent = 2
     })
     number__gestion.appendChild(number__gestionUp)
 
@@ -147,6 +179,34 @@ function addArticle(name, prix, saveur, image, quantite) {
     const number__gestionDown = document.createElement('div')
     number__gestionDown.className = 'number__gestionDown'
     number__gestionDown.setAttribute('id', 'down')
+    number__gestionDown.addEventListener('click', function () {
+        if (quantite > 1) {
+            for (let i = 0; i < value.length; i++) {
+                if (value[i].nom == name) {
+                    quantite = quantite - 1
+                    value[i].quantite = quantite
+                    let counter = parseFloat(localStorage.getItem('counter'))
+                    counter--
+                    localStorage.setItem('counter', JSON.stringify(counter))
+                    localStorage.setItem('items', JSON.stringify(value))
+                    document.getElementById(`quantity__${name}`).textContent = quantite
+                    document.getElementById('navbar__counter').textContent = counter
+                    let addProduct = parseFloat(document.getElementById('product').innerText)
+                    addProduct -= prix
+                    productValue.textContent = addProduct + '€'
+                    tvaValue.textContent = addProduct * 0.055 + '€'
+                    if (addProduct <= 30) {
+                        liveryValue.innerText = '2.30€'
+                        addTotal = addProduct + 2.30 + '€'
+                        totalValue.innerText = addTotal
+                    } else {
+                        liveryValue.innerText = 'Offerte'
+                        totalValue.innerText = addProduct + '€'
+                    }
+                }
+            }
+        }
+    })
     number__gestion.appendChild(number__gestionDown)
 
     const less = document.createElement('p')
@@ -162,34 +222,34 @@ function addArticle(name, prix, saveur, image, quantite) {
     const trash = document.createElement('ion-icon')
     trash.setAttribute('name', 'trash-outline')
     trash.className = 'trash'
-    trash.addEventListener('click', function(){
+    trash.addEventListener('click', function () {
         etiquette.remove()
         let items = JSON.parse(localStorage.getItem('items'));
         let counter = localStorage.getItem('counter')
         for (let i = 0; i < items.length; i++) {
-            if (items[i].nom === name){
+            if (items[i].nom === name) {
                 items.splice(i, 1);
                 counter = counter - quantite;
                 break;
             }
         }
         addition -= parseFloat(prix) * quantite
-        addTva = addition*0.055
-        if (addition <= 30){
+        addTva = addition * 0.055
+        if (addition <= 30) {
             liveryValue.innerText = '2.30€'
             addTotal = addition + 2.30 + '€'
             totalValue.innerText = addTotal
-        }else{
+        } else {
             liveryValue.innerText = 'Offerte'
             totalValue.innerText = addition + '€'
         }
-        if (addition == 0){
+        if (addition == 0) {
             productValue.innerText = '-'
             tvaValue.innerText = '-'
             liveryValue.innerText = '-'
             totalValue.innerText = '-'
-        }else{
-            productValue.innerText= addition + '€'
+        } else {
+            productValue.innerText = addition + '€'
             tvaValue.innerText = addTva + '€'
         }
         document.getElementById('navbar__counter').textContent = counter

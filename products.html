@@ -22,22 +22,24 @@
     <main>
         <section class="hero">
             <h1 class="title brown products__title">Nos produits</h1>
-            <div class="products__search">
-                <ion-icon class="brown" name="search-outline"></ion-icon>
-                <input class="text products__input" type="text" placeholder="Rechercher une saveur">
-            </div>
-            <div class="text brown products__filter">
-                <div class="item">
-                    <button class="menu-trigger" id="menu02">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
+            <div class="text brown products__utils">
+                <div class="products__search">
+                    <ion-icon id="search-icon" class="brown" name="search-outline"></ion-icon>
+                    <input id="searchBar" class="text nodisplay products__input" type="text" placeholder="Rechercher une saveur">
                 </div>
-                <div id="filter-price" class="nodisplay filter__menu filter__price">Prix
-                    <ion-icon id="up-arrow" class="filter__arrow--up" name="arrow-up-outline"></ion-icon>
+                <div class="products__filters">
+                    <div id="filter-price" class="nodisplay filter__menu filter__price">Prix
+                        <ion-icon id="up-arrow" class="filter__arrow--up" name="arrow-up-outline"></ion-icon>
+                    </div>
+                    <div id="filter-pack" class="nodisplay filter__menu filter__pack">Boîtes</div>
+                    <div class="item">
+                        <button class="menu-trigger" id="menu02">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
                 </div>
-                <div id="filter-pack" class="nodisplay filter__menu filter__pack">Boîtes</div>
             </div>
             <div class="products">
                 <article class="donut product__container" data-price="4">
@@ -129,5 +131,4 @@
     <script src="assets/js/products.js"></script>
     <script src="assets/js/script.js"></script>
 </body>
-
 </html>

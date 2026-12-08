@@ -12,11 +12,17 @@ const filterMenu = document.querySelectorAll('.filter__menu');
 filterBtn.addEventListener('click', () => {
     filterMenu.forEach((menu) => {
         menu.classList.toggle('nodisplay');
-        menu.classList.toggle('right');
+        menu.classList.toggle('left');
     });
 });
 
-const searchInput = document.querySelector('.products__input');
+const searchIcon = document.getElementById('search-icon');
+searchIcon.addEventListener('click', function() {
+    searchInput.classList.toggle('nodisplay');
+    searchInput.classList.toggle('right');
+});
+
+const searchInput = document.getElementById('searchBar');
 const cards = document.querySelectorAll('.product__container');
 searchInput.addEventListener('input', function(e) {
     let currentValue = e.target.value.toLowerCase().trim();

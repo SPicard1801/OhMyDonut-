@@ -13,10 +13,20 @@ addtocartBtns.forEach((btn) => {
             nom: product.querySelector('.product__name').textContent.trim(),
             prix: Number(product.querySelector('.product__price').textContent.replace(/[^\d,.-]/g, '').replace(',', '.')),
             saveur: product.querySelector('.product__taste').textContent.trim(),
-            image: product.querySelector('.product').src.replace(/^.*[\\\/]/, '')
+            image: product.querySelector('.product').src.replace(/^.*[\\\/]/, ''),
+            quantite: 1
         };
         const items = JSON.parse(localStorage.getItem('items') || '[]');
-        items.push(item);
+        let produitExiste = false;
+        for (let i = 0; i < items.length; i++) {
+            if (items[i].nom === item.nom) {
+                items[i].quantite++;
+                produitExiste = true;
+            }
+        }
+        if (produitExiste === false) {
+            items.push(item);
+        }
         localStorage.setItem('items', JSON.stringify(items));
         if (count === 0) {
             counter.classList.remove('nodisplay');

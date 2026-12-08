@@ -1,8 +1,7 @@
+
 * {
     margin: 0;
 }
-
-
 
 body {
     background-color: #fcf2e1;
@@ -24,11 +23,6 @@ a {
     font-style: normal;
 }
 
-
-.test {
-    display: flex;
-}
-
 .header {
     height: 10vh;
     width: 100%;
@@ -38,7 +32,6 @@ a {
     justify-content: space-between;
     flex-direction: row;
     position: relative;
-
 }
 
 .header::after {
@@ -52,6 +45,12 @@ a {
     background-image: url(../img/donutfond1.png);
 }
 
+.logo {
+    height: 35px;
+    width: 200px;
+    margin-left: 1rem;
+}
+
 .navbar {
     height: 10vh;
     width: 37rem;
@@ -60,7 +59,6 @@ a {
     justify-content: space-between;
     align-items: center;
 }
-
 
 .navbar__btn {
     height: 2rem;
@@ -71,16 +69,6 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.textbtn {
-    color: var(--text__color);
-    user-select: none;
-}
-
-.textbtn:hover {
-    color: #e19aa6;
-    cursor: pointer;
 }
 
 .navbar__cart {
@@ -95,6 +83,25 @@ a {
     background-color: #fcf2e1;
 }
 
+.navbar__menu {
+    display: none;
+}
+
+.menu__btn {
+    height: 1.5rem;
+    width: 1.5rem;
+}
+
+.textbtn {
+    color: var(--text__color);
+    user-select: none;
+}
+
+.textbtn:hover {
+    color: #e19aa6;
+    cursor: pointer;
+}
+
 .cart {
     height: 1.5rem;
     width: 1.5rem;
@@ -106,15 +113,8 @@ a {
     color: #e19aa6;
 }
 
-
-.logo {
-    height: 35px;
-    width: 200px;
-    margin-left: 1rem;
-}
-
-.navbar__menu {
-    display: none;
+.menu__btn:hover {
+    color: #e19aa6;
 }
 
 .footer {
@@ -149,6 +149,7 @@ a {
 .promopopup {
     height: 35rem;
     width: 70rem;
+    box-sizing: border-box;
     border-radius: 2rem;
     background-color: var(--secondary);
     border: solid 5px var(--primary);
@@ -162,7 +163,9 @@ a {
 }
 
 .promopopup--open {
-    top: 19%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    position: fixed;
 }
 
 .promopopup__img {
@@ -204,7 +207,7 @@ a {
     justify-content: center;
 }
 
-.close__popup:hover{
+.close__popup:hover {
     opacity: 0.8;
     cursor: pointer;
 }
@@ -215,8 +218,36 @@ a {
     user-select: none;
 }
 
+.test {
+    display: flex;
+}
 
+@media (max-width: 1140px) {
+    .promopopup {
+        width: auto;
+        height: auto;
+    }
 
+    .promopopup--open {}
+
+    .promopopup__img {
+        width: auto;
+        height: 28rem;
+    }
+
+    .promopopup__txt {
+        width: auto;
+        height: auto;
+    }
+
+    .popup__titre {
+        font-size: 25px;
+    }
+
+    .popup__p {
+        font-size: 17px;
+    }
+}
 
 @media (max-width: 810px) {
     .navbar__btn {
@@ -236,9 +267,7 @@ a {
     .textbtn {
         font-size: 14px;
     }
-}
 
-@media (max-width : 750px) {
     .footer {
         height: 7rem;
         display: flex;
@@ -273,14 +302,72 @@ a {
         align-items: center;
         justify-content: center;
     }
+}
 
-    .menu__btn {
-        height: 1.5rem;
-        width: 1.5rem;
+@media (max-width: 650px) {
+    .promopopup {
+        width: 25rem;
+        flex-direction: column;
+        align-items: center;
+        max-height: 85vh;
+        overflow-y: auto;
     }
 
-    .menu__btn:hover {
-        color: #e19aa6;
+    .promopopup__img {
+        height: auto;
     }
 
+    .popup__titre {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .popup__p {
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .close__popup {
+        width: auto;
+    }
+
+    .close__txt {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 415px) {
+    .promopopup {
+        width: 23rem;
+    }
+
+    .promopopup__img {
+        width: auto;
+    }
+
+    .promopopup__txt {
+        width: auto;
+    }
+
+    .popup__titre {
+        font-size: 18px;
+    }
+
+    .popup__p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    .promopopup {
+        width: 19rem;
+    }
+
+    .popup__titre {
+        font-size: 16px;
+    }
+
+    .popup__p {
+        font-size: 13px;
+    }
 }

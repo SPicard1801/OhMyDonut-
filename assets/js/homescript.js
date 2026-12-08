@@ -10,3 +10,4 @@ fermer.addEventListener('click', openpopup)
 function openpopup() {
     promopopup.classList.toggle('promopopup--open')
 }
+

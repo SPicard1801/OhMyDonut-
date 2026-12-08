@@ -21,7 +21,7 @@ description.textContent = 'Succombez à la gourmandise à l'état pur avec notre
 
 const products = [
     {
-        id:"Myrtille",
+        id:"myrtille",
         name:"Donut Myrtille",
         saveur:"Saveur Myrtille",
         prix:4,
@@ -32,7 +32,7 @@ const products = [
 
 [
     {
-        id:"Chocolat",
+        id:"chocolat",
         name:"Donut Chocolat",
         saveur:"Saveur Chocolat",
         prix:4,
@@ -43,7 +43,7 @@ const products = [
 
 [
     {
-        id:"Caramel",
+        id:"caramel",
         name:"Donut Caramel",
         saveur:"Saveur Caramel",
         prix:4,
@@ -54,7 +54,7 @@ const products = [
 
 [
     {
-        id:"Boiteexclu",
+        id:"boite-exclusive",
         name:"Boite exclusivité",
         saveur:"Saveur Tout",
         prix:28,
@@ -65,34 +65,34 @@ const products = [
 
 [
     {
-        id:"Pistache",
+        id:"pistache",
         name:"Donut Pistache",
         saveur:"Saveur Pistache",
         prix:4,
         image:"assets/img/pistache.png",
-        description:"L’alliance délicate de Pistache, de sésame et d’amande.Préparé pour offrir une texture tendre et aérienne, ce donut se pare d'un glaçage vert lumineux aux notes de pistache, rehaussé de filets blancs et d'un saupoudrage de poudre verte. Il est agrémenté de graines de sésame claires et d'amandes effilées qui apportent un croquant subtil et équilibré à chaque bouchée. Idéal pour accompagner un thé, un matcha latte ou un café doux."
+        description:"L’alliance délicate de Pistache, de sésame et d’amande. Préparé pour offrir une texture tendre et aérienne, ce donut se pare d'un glaçage vert lumineux aux notes de pistache, rehaussé de filets blancs et d'un saupoudrage de poudre verte. Il est agrémenté de graines de sésame claires et d'amandes effilées qui apportent un croquant subtil et équilibré à chaque bouchée. Idéal pour accompagner un thé, un matcha latte ou un café doux."
     },
 ];
 
 [
     {
-        id:"Oreo",
+        id:"oreo",
         name:"Donut Oreo",
         saveur:"Saveur Oreo",
         prix:4,
         image:"assets/img/oreo.png",
-        description:"Un contraste gourmand entre glaçage crémeux, chocolat fondant et oreo croquant.Façonné pour offrir une texture légère et moelleuse, ce donut est généreusement nappé d’un glaçage blanc doux et lisse. Il se pare ensuite de filets de chocolat onctueux et d'une pluie de morceaux et d'éclats de biscuits cacaotés à cœur clair qui apportent du croquant et de la gourmandise à chaque bouchée. Parfait pour accompagner un café, un latte ou un chocolat chaud."
+        description:"Un contraste gourmand entre glaçage crémeux, chocolat fondant et oreo croquant. Façonné pour offrir une texture légère et moelleuse, ce donut est généreusement nappé d’un glaçage blanc doux et lisse. Il se pare ensuite de filets de chocolat onctueux et d'une pluie de morceaux et d'éclats de biscuits cacaotés à cœur clair qui apportent du croquant et de la gourmandise à chaque bouchée. Parfait pour accompagner un café, un latte ou un chocolat chaud."
     },
 ];
 
 [
     {
-        id:"Six donuts",
+        id:"boite",
         name:"Six donuts",
         saveur:"Saveur tout",
         prix:4,
         image:"assets/img/boite.png",
-        description:"Mdzdjqkfhqkjfhqzjfhqj"
+        description:"Six donuts signatures réunis dans un coffret généreux et festif. Conçu pour satisfaire tous les amateurs de douceurs, cet assortiment de six donuts marie des recettes fruitées, chocolatées, caramélisées, végétales et acidulées-sucrées. De la gourmandise classique du chocolat et du glaçage rose aux vermicelles colorés jusqu'aux associations plus audacieuses comme le matcha-sésame-amandes, la myrtille pastel, le caramel biscuité et le duo crème-chocolat aux éclats cacaotés, chaque bouchée offre une texture moelleuse et des finitions soignées. Parfait pour un cadeau, un événement ou une dégustation à plusieurs."
     },
 ];
 

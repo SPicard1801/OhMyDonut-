@@ -6,12 +6,27 @@ triggers.forEach((trigger) => {
     });
 });
 
+
 const filterBtn = document.getElementById('menu02');
 const filterMenu = document.querySelectorAll('.filter__menu');
 filterBtn.addEventListener('click', () => {
     filterMenu.forEach((menu) => {
         menu.classList.toggle('nodisplay');
         menu.classList.toggle('right');
+    });
+});
+
+const searchInput = document.querySelector('.products__input');
+const cards = document.querySelectorAll('.product__container');
+searchInput.addEventListener('input', function(e) {
+    let currentValue = e.target.value.toLowerCase().trim();
+    cards.forEach(card => {
+        const flavour = card.querySelector('img').src
+            .replace(/^.*[\\\/]/, '')
+            .replace(/\.png$/i, '')
+            .toLowerCase();
+        const match = flavour.includes(currentValue);
+        card.classList.toggle('nodisplay', !match);
     });
 });
 

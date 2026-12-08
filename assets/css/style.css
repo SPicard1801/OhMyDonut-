@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
 }
@@ -23,6 +22,10 @@ a {
     font-style: normal;
 }
 
+.div {
+    overflow: hidden;
+}
+
 .header {
     height: 10vh;
     width: 100%;
@@ -43,6 +46,7 @@ a {
     height: 5rem;
     background-size: auto 100%;
     background-image: url(../img/donutfond1.png);
+    z-index: 1;
 }
 
 .logo {
@@ -222,6 +226,28 @@ a {
     display: flex;
 }
 
+.menu-donuts {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 10rem;
+    width: 10rem;
+    background-image: url(../img/donutmenu.png);
+    background-size: cover;
+    z-index: 2;
+}
+
+.boutondonut1 {
+    position: absolute;
+    height: 1.5rem;
+    width: 1.5rem;
+    background-color: red;
+    bottom: 50%;
+    left: 8%;
+    border-radius: 1rem;
+}
+
 @media (max-width: 1140px) {
     .promopopup {
         width: auto;
@@ -301,6 +327,7 @@ a {
         border-radius: 2rem;
         align-items: center;
         justify-content: center;
+        position: relative;
     }
 }
 

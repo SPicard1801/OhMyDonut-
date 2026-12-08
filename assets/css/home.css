@@ -9,12 +9,17 @@
 
 
 .literata {
-  font-family: "Literata", serif;
-  font-optical-sizing: auto;
-  font-weight: 600;
-  font-style: normal;
+    font-family: "Literata", serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
 }
 
+.main {
+    background-image: url(../img/donutmain.png);
+    background-size: auto 50%;
+    animation: moveBackground 10s linear infinite;
+}
 .hero {
     display: flex;
     height: calc(90vh - 5rem);
@@ -80,11 +85,6 @@
     cursor: pointer;
 }
 
-.main {
-    background-image: url(../img/donutmain.png);
-    background-size: auto 50%;
-    animation: moveBackground 10s linear infinite;
-}
 
 
 

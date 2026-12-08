@@ -1,6 +1,7 @@
-const product = document.getElementById("product").innerText
-const tva = document.getElementById("tva").innerText
-const livery = document.getElementById("livery").innerText
+const productValue = document.getElementById('product')
+const tvaValue = document.getElementById('tva')
+const liveryValue = document.getElementById('livery')
+const totalValue = document.getElementById('total')
 const total = document.getElementById("total")
 const etiquette = document.getElementById('etiquette')
 const trash = document.getElementById('trash')
@@ -13,23 +14,10 @@ const up = document.getElementById('up')
 const down = document.getElementById("down")
 const quantity = document.getElementById("quantity")
 
+let addition = 0
+let addTva = 0
+let addTotal = 0
 
-function newValue(){
-    if (product !== '-' && livery !== '-'){
-        result = parseFloat(product) + parseFloat(livery)
-        total.innerText = result + '€'
-    }else if (product !== '-') {
-        result = parseFloat(product)
-        total.innerText = result + '€'
-    }else if (livery !== '-'){
-        result = parseFloat(livery)
-        total.innerText = result + '€'
-    }else{
-        total.innerText = '-'
-    }
-}
-
-newValue()
 
 validation.addEventListener('click', function(){
     document.getElementById('header').style.opacity = 0.2
@@ -62,19 +50,28 @@ let value = JSON.parse(localStorage.getItem('items'));
 console.log(value);
 
 
-for (let i = 0; i < value.length; i++) {
+for (let i = 0; i < value.length; i++){
     const name = value[i].nom;
     const prix = value[i].prix;
     const saveur = value[i].saveur;
     const image = value[i].image;
-    addArticle(name, prix, saveur, image)
+    const quantite = value[i].quantite
+    addition += parseFloat(prix) * quantite
+    productValue.innerText= addition + '€'
+    addTva = addition*0.055
+    tvaValue.innerText = addTva + "€"
+    if (addition <= 30){
+        liveryValue.innerText = '2.30€'
+        addTotal = addition + 2.30 + '€'
+        totalValue.innerText = addTotal
+    }else{
+        liveryValue.innerText = 'Offerte'
+        totalValue.innerText = addition + '€'
+    }
+    addArticle(name, prix, saveur, image, quantite)
 }
 
-
-
-
-
-function addArticle(name, prix, saveur, image) {
+function addArticle(name, prix, saveur, image, quantite) {
     const shop__panier = document.getElementById('shop__panier')
 
     const etiquette = document.createElement('div')
@@ -122,7 +119,7 @@ function addArticle(name, prix, saveur, image) {
     const quantity = document.createElement('p')
     quantity.className = 'lilita-one-regular'
     quantity.setAttribute('id', 'quantity')
-    quantity.textContent = '1'
+    quantity.textContent = quantite
     number__zone.appendChild(quantity)
 
     const number__gestion = document.createElement('div')
@@ -132,6 +129,14 @@ function addArticle(name, prix, saveur, image) {
     const number__gestionUp = document.createElement('div')
     number__gestionUp.className = 'number__gestionUp'
     number__gestionUp.setAttribute('id', 'up')
+    number__gestionUp.addEventListener('click', function(){
+        for (let i = 0; i < value.length; i++) {
+            if (value[i].nom == name) {
+                value[i].quantite++;
+            }
+        }
+        document.getElementById(number__gestionUp).textContent = 2
+    })
     number__gestion.appendChild(number__gestionUp)
 
     const more = document.createElement('p')
@@ -164,10 +169,30 @@ function addArticle(name, prix, saveur, image) {
         for (let i = 0; i < items.length; i++) {
             if (items[i].nom === name){
                 items.splice(i, 1);
-                counter = counter - 1;
+                counter = counter - quantite;
                 break;
             }
         }
+        addition -= parseFloat(prix) * quantite
+        addTva = addition*0.055
+        if (addition <= 30){
+            liveryValue.innerText = '2.30€'
+            addTotal = addition + 2.30 + '€'
+            totalValue.innerText = addTotal
+        }else{
+            liveryValue.innerText = 'Offerte'
+            totalValue.innerText = addition + '€'
+        }
+        if (addition == 0){
+            productValue.innerText = '-'
+            tvaValue.innerText = '-'
+            liveryValue.innerText = '-'
+            totalValue.innerText = '-'
+        }else{
+            productValue.innerText= addition + '€'
+            tvaValue.innerText = addTva + '€'
+        }
+        document.getElementById('navbar__counter').textContent = counter
         localStorage.setItem('items', JSON.stringify(items));
         localStorage.setItem('counter', counter)
     })

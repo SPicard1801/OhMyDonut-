@@ -1,12 +1,14 @@
-
-
 .lilita-one-regular {
     font-family: "Lilita One", sans-serif;
     font-weight: 400;
     font-style: normal;
 }
 
-
+:root {
+    --primary: #e19aa6;
+    --secondary: #fcf2e1;
+    --text__color: #301509;
+}
 
 .literata {
     font-family: "Literata", serif;
@@ -15,12 +17,12 @@
     font-style: normal;
 }
 
-.main {
+.mainhome {
     background-image: url(../img/donutmain.png);
     background-size: auto 50%;
     animation: moveBackground 10s linear infinite;
 }
-.hero {
+.herohome {
     display: flex;
     height: calc(90vh - 5rem);
     justify-content: center;
@@ -83,6 +85,47 @@
 .btn__profiter:hover{   
     color: #e19aa6;
     cursor: pointer;
+}
+.nodisplay {
+    display: none;
+}
+
+.product__button {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 10px 1.25rem;
+    font-size: 1rem;
+    background-color: var(--text__color);
+    color: var(--secondary);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+
+
+.product__button.added {
+    background-color: var(--secondary);
+    color: var(--primary);
+    transform: scale(1.08);
+}
+
+.product__button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.added {
+    animation: bounce 0.5s ease-in-out;
+}
+
+@media (hover: hover) {
+    .product__button:not(:disabled):hover {
+        background-color: var(--secondary);
+        color: var(--text__color);
+    }
 }
 
 

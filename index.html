@@ -27,13 +27,17 @@
                 <div class="navbar__btn">
                     <p class="lilita-one-regular textbtn" id="promobtn">Promo !!!</p>
                 </div>
-                <div class="navbar__cart"><a class="center" href="shop.html"><ion-icon class="cart" name="cart-outline"></ion-icon></a>
+                <div class="navbar__cart"><a href="shop.html"><ion-icon class="cart"
+                            name="cart-outline"></ion-icon></a><span class="nodisplay lilita-one-regular navbar__counter"></span>
                 </div>
                 <div class="navbar__menu"><ion-icon id="menu__nav" class="menu__btn" name="menu-outline"></ion-icon>
                     <div id="menu-donuts" class="menu-donuts">
-                        <div class="boutondonut1"><a class="center" href="index.html"><ion-icon name="home-outline"></ion-icon></a></div>
-                        <div class="boutondonut2"><a class="center" href="products.html"><ion-icon name="card-outline"></ion-icon></a></div>
-                        <div class="boutondonut3"><a  class="center" href="shop.html"><ion-icon name="cart-outline"></ion-icon></a></div>
+                        <div class="boutondonut1"><a class="center" href="index.html"><ion-icon
+                                    name="home-outline"></ion-icon></a></div>
+                        <div class="boutondonut2"><a class="center" href="products.html"><ion-icon
+                                    name="card-outline"></ion-icon></a></div>
+                        <div class="boutondonut3"><a class="center" href="shop.html"><ion-icon
+                                    name="cart-outline"></ion-icon></a></div>
                         <div id="x" class="boutondonut4 center"><ion-icon name="close-outline"></ion-icon></div>
                     </div>
                 </div>
@@ -41,24 +45,56 @@
         </header>
         <aside class="aside"></aside>
         <div class="promopopup" id="promopopup">
-            <div class="promopopup__img">
-            </div>
-            <div class="promopopup__txt">
-                <p class="popup__titre lilita-one-regular">VOUS PENSIEZ RÉELLEMENT QUE L'ON AVAIT DES PROMOS ?</p>
-                <p class="popup__p literata">C'est le lancement du site, on à pas l'argent pour faire des promos, à quoi
-                    vous pensiez ? </p>
-                <p class="popup__titre lilita-one-regular">POUR NOUS SOUTENIR:</p>
-                <p class="popup__p literata">Utilisez le code OMD15 sur votre commande pour bénéficier d'une
-                    augmentation de
-                    15€ sur toute vos commandes !</p>
-                <div class="close__popup" id="close__popup">
-                    <p class="close__txt literata">Fermer la fenêtre</p>
-                </div>
+            <div class="popup__header">
+                <h2 class="popup__titre lilita-one-regular">Nos offres du moment !</h2>
+
+                <button class="popup__close" id="close__popup">
+                    <ion-icon name="close-outline"></ion-icon>
+                </button>
             </div>
 
+            <div class="popup__products">
+
+                <article class="product__container">
+                    <img class="product" src="assets/img/fraise.png" alt="Donut fraise">
+                    <p class="lilita-one-regular product__name">OhMyPops</p>
+                    <p class="product__taste literata">Saveur Fraise</p>
+                    <div class="popup__price">
+                        <span>4€</span>
+                        <strong class="product__price">3€</strong>
+                        <button class="text product__button lilita-one-regular" type="button">Ajouter au panier
+                            !</button>
+                    </div>
+                </article>
+
+                <article class="product__container">
+                    <img class="product" src="assets/img/oreo.png" alt="Donut chocolat">
+                    <p class="lilita-one-regular product__name">Pop-Oreo</p>
+                    <p class="product__taste literata">Saveur Oreo</p>
+                    <div class="popup__price">
+                        <span>4€</span>
+                        <strong class="product__price">3€</strong>
+                        <button class="text product__button lilita-one-regular" type="button">Ajouter au panier
+                            !</button>
+                    </div>
+                </article>
+
+                <article class="product__container">
+                    <img class="product" src="assets/img/caramel.png" alt="Donut myrtille">
+                    <p class="lilita-one-regular product__name">Cara-Pop</p>
+                    <p class="product__taste literata">Saveur Caramel</p>
+                    <div class="popup__price">
+                        <span>4€</span>
+                        <strong class="product__price">3€</strong>
+                        <button class="text product__button lilita-one-regular" type="button">Ajouter au panier
+                            !</button>
+                    </div>
+                </article>
+
+            </div>
         </div>
-        <main class="main" id="main">
-            <section class="hero" id="hero">
+        <main class="mainhome" id="main">
+            <section class="herohome" id="hero">
                 <div class="pub">
                     <div class="pub__img"></div>
                     <div class="pub__content">
@@ -91,7 +127,9 @@
     </div>
     <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
     <script src="assets/js/homescript.js"></script>
     <script src="assets/js/script.js"></script>
 </body>
+
 </html>

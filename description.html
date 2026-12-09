@@ -5,10 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>boutique</title>
-    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
-    <link rel="stylesheet" href="assets/css/description.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/description.css">
 </head>
 
 <body>
@@ -18,32 +16,31 @@
             <div class="navbar__btn"><a class="lilita-one-regular textbtn" href="index.html">Accueil</a></div>
             <div class="navbar__btn"><a class="lilita-one-regular textbtn" href="products.html">Boutique</a></div>
             <div class="navbar__btn"><a class="lilita-one-regular textbtn" id="Promo">Promo !!!</a></div>
-            <div class="navbar__cart"><a href="shop.html"><ion-icon class="cart" name="cart-outline"></ion-icon></a>
-            </div>
-            <div class="navbar__menu"><ion-icon class="menu__btn" name="menu-outline"></ion-icon></div>
+            <div class="navbar__cart"><a href="shop.html"><ion-icon class="cart" name="cart-outline"></ion-icon></a><span class="nodisplay lilita-one-regular navbar__counter"></span></div>
         </nav>
     </header>
     <main>
-        <div class="top">
+        <div class="product__container">
             <div class="left">
                 <div class="ph">
-                    <img class="donuts" src="assets/img/6ff312f3-232f-404a-9d4c-9a58b6d463d8 (1).webp" alt="">
+                    <img class="product" src="assets/img/6ff312f3-232f-404a-9d4c-9a58b6d463d8 (1).webp" alt="">
                 </div>
             </div>
             <div class="right">
                 <div class="bloc-titre">
-                    <p class="titre">Le Pop-Rose</p>
-                        <div class="bloc-prix">
-                            <p class="prix">4€</p>
-                        </div>
+                    <p class="product__name">Le Pop-Rose</p>
+                <div class="bloc-prix">
+                    <p class="product__price">4€</p>
+                </div>
                 </div>
                 <div class="bloc-texte">
-                    <p class="Literata texte">Le Pop-Rose : un donut moelleux à souhait, nappé d’un glaçage
+                    <p class="literata product__taste">Saveur Fraise</p>
+                    <p class="literata texte">Le Pop-Rose : un donut moelleux à souhait, nappé d’un glaçage
                         a la fraise 
                         brillant et parsemé d’une pluie de vermicelles colorés. Aussi beau que gourmand, il met
                         instantanément de la couleur dans votre pause sucrée.</p>
                 </div>
-                <button class="text product__button" type="button">Ajouter au panier !</button>
+                <button class="literata product__button" type="button">Ajouter au panier !</button>
             </div>
         </div>
     </main>
@@ -59,5 +56,8 @@
     </footer>
 </body>
 <script src="assets/js/description.js"></script>
+<script src="assets/js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+<script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
 
 </html>

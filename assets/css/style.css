@@ -8,7 +8,9 @@ body {
 
 a {
     text-decoration: none;
+    color: var(--text__color);
 }
+
 
 :root {
     --primary: #e19aa6;
@@ -164,6 +166,7 @@ a {
     transition: all 0.3s cubic-bezier(0.41, 1.35, 0.99, 0.98);
     display: flex;
     align-items: start;
+    z-index: 40;
 }
 
 .promopopup--open {
@@ -230,22 +233,80 @@ a {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    margin: -5rem 0 0 -5rem;
     height: 10rem;
     width: 10rem;
     background-image: url(../img/donutmenu.png);
     background-size: cover;
+    rotate: -360deg;
+    scale: 0;
+    transition: rotate 0.6s ease-out, scale 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
     z-index: 2;
 }
+
+.menu-donuts--open {
+    rotate: 0deg;
+    scale: 1;
+}
+
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 
 .boutondonut1 {
     position: absolute;
     height: 1.5rem;
     width: 1.5rem;
-    background-color: red;
-    bottom: 50%;
-    left: 8%;
     border-radius: 1rem;
+    background-color: var(--secondary);
+    bottom: 55%;
+    left: 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boutondonut2 {
+    position: absolute;
+    height: 1.5rem;
+    width: 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--secondary);
+    bottom: 33%;
+    left: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boutondonut3 {
+    position: absolute;
+    height: 1.5rem;
+    width: 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--secondary);
+    bottom: 15%;
+    left: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boutondonut4 {
+    position: absolute;
+    height: 1.5rem;
+    width: 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--primary);
+    bottom: 12%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 }
 
 @media (max-width: 1140px) {

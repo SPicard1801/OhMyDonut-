@@ -17,23 +17,50 @@ filterBtn.addEventListener('click', () => {
 });
 
 const searchIcon = document.getElementById('search-icon');
-searchIcon.addEventListener('click', function() {
+searchIcon.addEventListener('click', function () {
     searchInput.classList.toggle('nodisplay');
     searchInput.classList.toggle('right');
 });
 
 const searchInput = document.getElementById('searchBar');
 const cards = document.querySelectorAll('.product__container');
-searchInput.addEventListener('input', function(e) {
-    let currentValue = e.target.value.toLowerCase().trim();
+const filterPack = document.getElementById('filter-pack');
+
+let onlyPacks = false;
+
+function updateProducts() {
     cards.forEach(card => {
         const flavour = card.querySelector('img').src
             .replace(/^.*[\\\/]/, '')
             .replace(/\.png$/i, '')
             .toLowerCase();
-        const match = flavour.includes(currentValue);
-        card.classList.toggle('nodisplay', !match);
+        const matchSearch = flavour.includes(searchInput.value.toLowerCase().trim());
+        const matchPack = !onlyPacks || card.classList.contains('boite');
+        const show = matchSearch && matchPack;
+        if (!show && !card.classList.contains('nodisplay')) {
+            card.classList.add('is-hiding');
+            setTimeout(() => {
+                if (card.classList.contains('is-hiding')) {
+                    card.classList.add('nodisplay');
+                    card.classList.remove('is-hiding');
+                }
+            }, 300);
+        }
+        if (show && card.classList.contains('nodisplay')) {
+            card.classList.remove('nodisplay');
+            card.classList.add('is-showing');
+            setTimeout(() => {
+                card.classList.remove('is-showing');
+            }, 300);
+        }
     });
+}
+
+searchInput.addEventListener('input', updateProducts);
+filterPack.addEventListener('click', () => {
+    onlyPacks = !onlyPacks;
+    filterPack.classList.toggle('filter__pack--clicked');
+    updateProducts();
 });
 
 const upArrow = document.getElementById('up-arrow');
@@ -51,18 +78,9 @@ filterPrice.addEventListener('click', () => {
     upArrow.classList.toggle('rotate');
 });
 
-const filterPack = document.getElementById('filter-pack');
-const donuts = document.querySelectorAll('.donut');
-filterPack.addEventListener('click', function() {
-    filterPack.classList.toggle('filter__pack--clicked');
-    donuts.forEach((donut) => {
-        donut.classList.toggle('nodisplay');
-    });
-});
-
 const description = document.querySelectorAll('.product')
 description.forEach((product) => {
-    product.addEventListener('click',function(){
+    product.addEventListener('click', function () {
         const id = product.src.replace(/^.*[\\\/]/, '').replace(/\.png$/i, '');
         window.location.href = `description.html?id=${id}`
     })

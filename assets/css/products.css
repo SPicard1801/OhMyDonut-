@@ -77,10 +77,10 @@ a {
 
 .products__search {
     height: 2rem;
-    width: 35rem;
+    width: 30rem;
     display: flex;
     align-items: center;
-    margin-left: 5rem;
+    margin-left: 10rem;
     gap: 1rem;
     font-size: 2.5rem;
 }
@@ -286,8 +286,20 @@ a {
     align-items: center;
     gap: 1.25rem;
     padding: 1.25rem;
+    margin-bottom: 5rem;
     border-radius: 10px;
     background-color: var(--cream);
+    transition: 0.3s ease;
+}
+
+.product__container.is-hiding {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.product__container.is-showing {
+    animation: productAppear 0.3s ease forwards;
 }
 
 .product__container>div {
@@ -307,7 +319,7 @@ a {
     height: 20rem;
     object-fit: contain;
     border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px #0000001a;
     overflow: hidden;
     transition: 0.3s;
     background-color: var(--pink);
@@ -315,7 +327,7 @@ a {
 
 .product:hover {
     transform: scale(1.05);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 16px #00000033;
     border: 2px solid var(--brown);
     cursor: pointer;
 }
@@ -355,7 +367,7 @@ a {
 }
 
 .added {
-    animation: rebond 0.5s ease-in-out;
+    animation: bounce 0.5s ease-in-out;
 }
 
 #up-arrow {
@@ -376,6 +388,17 @@ a {
 
 .nodisplay {
     display: none;
+}
+
+@keyframes productAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes bounce {
@@ -489,6 +512,12 @@ a {
     }
 }
 
+@media (max-width:1120px) {
+    .products__input {
+        font-size: 0.75rem;
+    }
+}
+
 @media (max-width:900px) {
 
     .products__filters {
@@ -506,7 +535,7 @@ a {
     }
 }
 
-@media (max-width:730px) {
+@media (max-width:750px) {
     .products__search {
         margin-left: 3rem;
     }
@@ -518,14 +547,15 @@ a {
 @media (max-width:600px) {
     .products__search {
         width: 15rem;
-        font-size: 2rem;
+        font-size: 3rem;
+        margin-left: 1rem;
     }
 
     .item {
-        margin-left: 1.25rem;
+        margin-right: 2rem;
     }
 
-    .product__title {
+    .products__title {
         font-size: 3rem;
     }
 

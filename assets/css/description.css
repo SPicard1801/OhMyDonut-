@@ -59,7 +59,7 @@
 
 .ph {
     height: 25rem;
-    width: 40rem;
+    width: 25rem;
     background-color: #E19AA6;
     display: flex;
     justify-content: center;
@@ -69,7 +69,6 @@
 .product__container img.product {
     height: 25rem;
     width: 25rem;
-    background-color: rgb(255, 255, 255);
     border-radius: 5rem;
 }
 
@@ -112,8 +111,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
-
 }
 
 .product__container p.product__price {
@@ -133,6 +130,9 @@
     width: auto;
     max-width: 40rem;
     background-color: #E19AA6;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
 }
 
 .product__container p.texte {
@@ -140,13 +140,15 @@
     color: #FAF0EA;
     font-family: "Literata", serif;
     font-size: 1.18em;
+    text-align: start;
 }
 
 .product__container button.product__button {
     box-sizing: border-box;
     max-width: 100%;
+    margin-top: 1rem;
     padding: 10px 1.25rem;
-    font-size: 1rem;
+    font-size: 1.5rem;
     background-color: var(--brown);
     color: var(--cream);
     border: none;
@@ -185,6 +187,13 @@
 
     100% {
         transform: scale(1);
+    }
+}
+
+@media (hover: hover){
+    .product__button:not(:disabled):hover {
+        background-color: var(--cream);
+        color: var(--pink);
     }
 }
 

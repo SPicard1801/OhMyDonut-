@@ -3,7 +3,7 @@ const products = [
         id: "fraise",
         name: "Oh My Pops",
         prix: 4,
-        image: "assets/img/6ff312f3-232f-404a-9d4c-9a58b6d463d8 (1).webp",
+        image: "assets/img/fraise.png",
         taste: "Saveur Fraise",
         description: "Le Pop-Rose : un donut moelleux à souhait, nappé d’un glaçage à la fraise brillant et parsemé d’une pluie de vermicelles colorés. Aussi beau que gourmand, il met instantanément de la couleur dans votre pause sucrée."
     },

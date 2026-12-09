@@ -25,7 +25,7 @@
     position: relative;
 }
 
-.main{
+.mainShop{
     height: auto;
     min-height: calc(100vh - 9rem);
 }

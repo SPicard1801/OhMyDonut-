@@ -124,6 +124,10 @@
     background-color: white;
 }
 
+#noneShop{
+    color: red;
+}
+
 .etiquette{
     height: auto;
     width: 100%;

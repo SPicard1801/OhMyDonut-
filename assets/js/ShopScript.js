@@ -98,35 +98,21 @@ function display() {
         });
 
         const etiquette__description = createEl('div', etiquette, { class: 'etiquette__description' })
-
         const donutName = createEl('p', etiquette__description, { class: 'lilita-one-regular donut__name', text: el.nom });
-
         const flavour = createEl('p', etiquette__description, {class : 'liter-regular description', text: el.saveur})
-        
         const price = createEl('p', etiquette__description, {class: 'liter-regular description', text: 'Prix : '+el.prix+'€'})
-
         const etiquette__number = createEl('div', etiquette, {class: 'etiquette__number'})
-
         const number = createEl('div', etiquette__number, {class: 'number'})
-
         const number__zone = createEl('div', number, {class: 'number__zone'})
-
         const quantity = createEl('p', number__zone, {class: 'lilita-one-regular', id: `quantity__${el.name}`, text: el.quantite})
-
         const number__gestion = createEl('div', number, {class: 'number__gestion'})
-
         const number__gestionUp = createEl('div', number__gestion, {class: 'number__gestionUp', id: 'up'})
         number__gestionUp.addEventListener('click', () => actionUp(i));
-
         const more = createEl('p', number__gestionUp, {class: 'lilita-one-regular', text: '+'})
-
         const number__gestionDown = createEl('div', number__gestion, {class: 'number__gestionDown', id:'down'})
         number__gestionDown.addEventListener('click', () => actionDown(i))
-
         const less = createEl('p', number__gestionDown, {class: 'lilita-one-regular', text: '-'})
-
         const etiquette__dustbin = createEl('div', etiquette, {class: 'etiquette__dustbin', id: 'trash'})
-
         const trash = document.createElement('ion-icon')
         trash.setAttribute('name', 'trash-outline')
         trash.className = 'trash'
@@ -208,6 +194,10 @@ function actionTrash(id) {
     display();
     calc();
     save();
+    if (value.length === 0){
+        document.getElementById('navbar__counter').textContent = null
+        localStorage.setItem('counter', JSON.stringify(0));
+    }
 }
 
 

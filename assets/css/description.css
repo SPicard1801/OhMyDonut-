@@ -6,24 +6,25 @@
     font-weight: 400;
     font-style: normal;
 }
+
 .literata {
-  font-family: "Literata", serif;
-  font-optical-sizing: auto;
-  font-weight: 900;
-  font-style: normal;
+    font-family: "Literata", serif;
+    font-optical-sizing: auto;
+    font-weight: 900;
+    font-style: normal;
 }
+
+:root {
+    --cream: #FAF0EA;
+    --pink: #E19AA6;
+    --brown: #301509
+}
+
 * {
     margin: 0;
 }
 
-.back {
-    height: 50rem;
-    width: 100%;
-    background-color: #E19AA6;
-
-}
-
-.top {
+.product__container {
     height: 60vh;
     width: 100%;
     background-color: #E19AA6;
@@ -31,7 +32,7 @@
     position: relative;
 }
 
-.top::after {
+.product__container::after {
     content: '';
     position: absolute;
     top: 100%;
@@ -60,9 +61,10 @@
     align-items: center;
 }
 
-.donuts {
+.product {
     height: 25rem;
     width: 25rem;
+    background-color: rgb(255, 255, 255);
     border-radius: 5rem;
 }
 
@@ -77,13 +79,47 @@
     gap: 1rem;
 }
 
-.titre {
+.bloc-titre {
     height: 9rem;
     width: 40rem;
     background-color: #E19AA6;
-    font-size: 6rem;
+    display: flex;
+    align-items: center;
+    flex-direction:row;
+}
+
+.product__name {
+    height: 9rem;
+    width: 27rem;
+    background-color: #E19AA6;
+    font-size: 5rem;
     color: #FAF0EA;
-        font-family: "Lilita One", sans-serif;
+    font-family: "Lilita One", sans-serif;
+    display: flex;
+    align-items: center;
+}
+
+.bloc-prix {
+    height: 5rem;
+    width: 8rem;
+    background-color: #E19AA6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+
+}
+
+.product__price {
+    font-size: 4rem;
+    color: #FAF0EA;
+    font-family: "Lilita One", sans-serif;
+}
+
+.product__taste {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #FAF0EA;
 }
 .bloc-texte {
     height: auto;
@@ -91,6 +127,7 @@
     max-width: 40rem;
     background-color: #E19AA6;
 }
+
 .texte {
     background-color: #E19AA6;
     color: #FAF0EA;
@@ -99,21 +136,21 @@
 }
 
 .product__button {
+    box-sizing: border-box;
+    max-width: 100%;
     padding: 10px 1.25rem;
     font-size: 1rem;
-    background-color: var(--secondary);
-    font-family: "Literata", serif;
-    margin-top: 2rem;
+    background-color: var(--brown);
     color: var(--cream);
     border: none;
-    border-radius: 1rem;
+    border-radius: 5px;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .product__button.added {
-    background-color: #301509;
-    color: var(--cream);
+    background-color: var(--cream);
+    color: var(--pink);
     transform: scale(1.08);
 }
 
@@ -123,13 +160,25 @@
 }
 
 .added {
-    animation: rebond 0.5s ease-in-out;
+    animation: bounce 0.5s ease-in-out;
 }
 
-.down {
-    height: 27rem;
-    width: 100%;
-    background-color: #fff2df;
+.nodisplay {
+    display: none;
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
 @media screen and (max-width:1060px) {

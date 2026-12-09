@@ -396,6 +396,7 @@ a {
         width: auto;
         height: auto;
     }
+}
 
 @media (max-width: 750px) {
     .promopopup {
@@ -438,7 +439,7 @@ a {
     .licence{
         margin: 0;
     }
-}
+
 
 @media (max-width: 500px) {
     .popup__products {

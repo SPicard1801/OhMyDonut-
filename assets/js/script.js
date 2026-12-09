@@ -58,5 +58,3 @@ addtocartBtns.forEach((btn) => {
         }, 1200);
     });
 });
-
-

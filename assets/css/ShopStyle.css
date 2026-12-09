@@ -21,8 +21,13 @@
     font-style: normal;
 }
 
-.main{
+.Body{
     position: relative;
+}
+
+.mainShop{
+    height: auto;
+    min-height: calc(100vh - 9rem);
 }
 
 .popUp{
@@ -110,15 +115,23 @@
     width: 60%;
     padding: 2rem;
     margin: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
     border: solid var(--primary);
     border-radius:1rem;
     background-color: white;
 }
 
+#noneShop{
+    color: var(--text__color);
+}
+
 .etiquette{
     height: auto;
     width: 100%;
-    margin-bottom: 1rem;
     border-radius: 1rem;
     border: solid var(--primary);
     background-color: white;
@@ -127,21 +140,12 @@
     position: relative;
 }
 
-.etiquette__image--Fraise{
+.etiquette__image{
     height: 6rem;
     width: 6rem;
     margin: 1rem;
     border-radius: 0.5rem;
-    background-image: url('../img/fraise.png');
-    background-size: 6rem;
-}
-
-.etiquette__image--Pistache{
-    height: 6rem;
-    width: 6rem;
-    margin: 1rem;
-    border-radius: 0.5rem;
-    background-image: url('../img/pistache.png');
+    background-image: none;
     background-size: 6rem;
     background-color: var(--primary);
 }
@@ -152,6 +156,9 @@
     padding-left: 1rem;
     background-color: white;
     font-size: 1.4em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .donut__name{
@@ -208,6 +215,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 .number__gestionDown{
@@ -220,6 +228,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 .etiquette__dustbin{
@@ -234,6 +243,7 @@
     position: absolute;
     right: 0;
     bottom: 0;
+    cursor: pointer;
 }
 
 .trash{
@@ -342,6 +352,7 @@
     align-items: center;
     justify-content: center;
     color: white;
+    cursor: pointer;
 }
 
 .shop__promo{
@@ -372,6 +383,7 @@
     justify-content: center;
     align-items: center;
     color: white;
+    cursor: pointer;
 }
 
 

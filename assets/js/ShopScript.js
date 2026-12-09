@@ -15,12 +15,19 @@ const up = document.getElementById('up')
 const down = document.getElementById("down")
 const quantity = document.getElementById("quantity")
 const shop__panier = document.getElementById('shop__panier');
+let value = JSON.parse(localStorage.getItem('items'));
 
 validation.addEventListener('click', function () {
     document.getElementById('header').style.opacity = 0.2
     document.getElementById('shop').style.opacity = 0.2
     document.getElementById('footer').style.opacity = 0.2
     displayPopup()
+    value = [];
+    display();
+    calc()
+    save();
+    localStorage.setItem('counter', JSON.stringify(0));
+    document.getElementById('navbar__counter').textContent = null
 })
 
 end.addEventListener('click', function () {
@@ -43,7 +50,6 @@ validate.addEventListener('click', function () {
     calc()
 })
 
-let value = JSON.parse(localStorage.getItem('items'));
 
 /**
  * Permet de créé un element et de l'intégré directement au DOM
@@ -151,7 +157,7 @@ function calc() {
     }
 
     productValue.innerText = addition + '€';
-    tvaValue.innerText = addition * 0.055 + "€";
+    tvaValue.innerText = Number((addition * 0.055).toFixed(2)) + "€";
     if (addition <= 30) {
         liveryValue.innerText = '2.30€';
         if (reduceValue.textContent == '-10%'){
@@ -205,6 +211,7 @@ function actionTrash(id) {
     if (value.length === 0){
         document.getElementById('navbar__counter').textContent = null
         localStorage.setItem('counter', JSON.stringify(0));
+        document.getElementById('navbar__counter').classList.toggle('nodisplay')
     }
 }
 

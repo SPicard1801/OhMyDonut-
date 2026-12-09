@@ -108,7 +108,7 @@ a {
     position: absolute;
     height: 20px;
     width: 20px;
-    top: 5%;
+    top: 18%;
     left: 65%;
     display: flex;
     justify-content: center;
@@ -116,8 +116,7 @@ a {
     text-align: center;
     border-radius: 50%;
     user-select: none;
-    background-color: var(--text__color);
-    color: var(--secondary);
+    color: var(--text__color);
 }
 
 .logo {
@@ -305,7 +304,7 @@ a {
 .menu-donuts {
     position: absolute;
     top: 50%;
-    left: 50%;
+    left: 93%;
     margin: -5rem 0 0 -5rem;
     height: 10rem;
     width: 10rem;

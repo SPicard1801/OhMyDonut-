@@ -18,6 +18,7 @@
 }
 
 .mainhome {
+    min-height: calc(100vh - 9rem);
     background-image: url(../img/donutmain.png);
     background-size: auto 50%;
     animation: moveBackground 10s linear infinite;

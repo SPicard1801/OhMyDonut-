@@ -82,6 +82,14 @@ function createEl(name, parent, data = {}) {
 
 function display() {
     shop__panier.innerHTML = "";
+
+    if (value.length == 0) {
+        
+        createEl('p', shop__panier, {class: 'liter-regular', id: 'noneShop', text: "Vous n'avez malheureusement pas d'articles dans le panier."})
+
+        return;
+    }
+
     for (let i = 0; i < value.length; i++) {
         const el = value[i];
 

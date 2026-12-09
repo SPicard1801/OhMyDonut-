@@ -176,6 +176,7 @@ a {
 @media (max-width: 750px) {
     .navbar__btn {
         width: 5rem;
+        gap: 0;
     }
 
     .navbar__cart {
@@ -184,12 +185,6 @@ a {
 
     .textbtn {
         font-size: 14px;
-    }
-}
-
-@media (max-width : 750px) {
-    .navbar__cart {
-        gap: 0;
     }
 
     .navbar__counter {

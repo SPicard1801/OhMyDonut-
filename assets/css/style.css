@@ -413,6 +413,7 @@ a {
     }
     .navbar__btn {
         width: 5rem;
+        gap: 0;
     }
 
     .navbar__cart {

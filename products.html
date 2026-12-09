@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="assets/css/products.css">
     <title>OhMyDonut!</title>
 </head>
-
 <body>
     <header class="header" id="header">
         <img class="logo" src="assets/img/logodonut.png" alt="logodonut">
@@ -22,25 +21,31 @@
     </header>
     <main>
         <section class="hero">
-            <h1 class="title brown product__title">Nos produits</h1>
-            <div class="text brown products__filter">
-                <div class="item">
-                    <button class="menu-trigger" id="menu02">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
+            <h1 class="title brown products__title">Nos produits</h1>
+            <div class="text brown products__utils">
+                <div class="products__search">
+                    <ion-icon id="search-icon" class="brown" name="search-outline"></ion-icon>
+                    <input id="searchBar" class="text nodisplay products__input" type="text" placeholder="Rechercher une saveur">
                 </div>
-                <div id="filter-price" class="nodisplay filter__menu filter__price">Prix
-                    <ion-icon id="up-arrow" class="filter__arrow--up" name="arrow-up-outline"></ion-icon>
+                <div class="products__filters">
+                    <div id="filter-price" class="nodisplay filter__menu filter__price">Prix
+                        <ion-icon id="up-arrow" class="filter__arrow--up" name="arrow-up-outline"></ion-icon>
+                    </div>
+                    <div id="filter-pack" class="nodisplay filter__menu filter__pack">Boîtes</div>
+                    <div class="item">
+                        <button class="menu-trigger" id="menu02">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
                 </div>
-                <div id="filter-pack" class="nodisplay filter__menu filter__pack">Boîtes</div>
             </div>
             <div class="products">
                 <article class="donut product__container" data-price="4">
                     <img class="product" src="assets/img/fraise.png" alt="Donut à la fraise">
                     <div>
-                        <p class="text brown product__description product__name">Pop-Rose</p>
+                        <p class="text brown product__description product__name">OhMyPops</p>
                         <p class="text brown product__taste">Saveur Fraise</p>
                         <p class="text brown product__description product__price">4€</p>
                         <button class="text product__button" type="button">Ajouter au panier !</button>
@@ -49,7 +54,7 @@
                 <article class="donut product__container" data-price="4">
                     <img class="product" src="assets/img/chocolat.png" alt="Donut au chocolat">
                     <div>
-                        <p class="text brown product__description product__name">Donut Chocolat</p>
+                        <p class="text brown product__description product__name">Pop-Choco</p>
                         <p class="text brown product__taste">Saveur Chocolat</p>
                         <p class="text brown product__description product__price">4€</p>
                         <button class="text product__button" type="button">Ajouter au panier !</button>
@@ -58,7 +63,7 @@
                 <article class="donut product__container" data-price="4">
                     <img class="product" src="assets/img/myrtille.png" alt="Donut à la myrtille">
                     <div>
-                        <p class="text brown product__description product__name">Donut Myrtille</p>
+                        <p class="text brown product__description product__name">Lilac Twist</p>
                         <p class="text brown product__taste">Saveur Myrtille</p>
                         <p class="text brown product__description product__price">4€</p>
                         <button class="text product__button" type="button">Ajouter au panier !</button>
@@ -67,7 +72,7 @@
                 <article class="donut product__container" data-price="4">
                     <img class="product" src="assets/img/caramel.png" alt="Donut au caramel">
                     <div>
-                        <p class="text brown product__description product__name">Donut Caramel</p>
+                        <p class="text brown product__description product__name">Cara-Pop</p>
                         <p class="text brown product__taste">Saveur Caramel</p>
                         <p class="text brown product__description product__price">4€</p>
                         <button class="text product__button" type="button">Ajouter au panier !</button>
@@ -76,8 +81,8 @@
                 <article class="boite product__container" data-price="28">
                     <img class="product" src="assets/img/boite-exclusive.png" alt="Pack de 6 donuts exclusifs">
                     <div>
-                        <p class="text brown product__description product__name">Boîte Exclusive</p>
-                        <p class="text brown product__taste">6 Saveurs Exotiques</p>
+                        <p class="text brown product__description product__name">Pop-Box</p>
+                        <p class="text brown product__taste">Les 6 Exotiques</p>
                         <p class="text brown product__description product__price">28€</p>
                         <button class="text product__button" type="button">Ajouter au panier !</button>
                     </div>
@@ -85,7 +90,7 @@
                 <article class="donut product__container" data-price="4">
                     <img class="product" src="assets/img/pistache.png" alt="Donut à la pistache">
                     <div>
-                        <p class="text brown product__description product__name">Donut Pistache</p>
+                        <p class="text brown product__description product__name">Pop-Shrek</p>
                         <p class="text brown product__taste">Saveur Pistache</p>
                         <p class="text brown product__description product__price">4€</p>
                         <button class="text product__button" type="button">Ajouter au panier !</button>
@@ -94,7 +99,7 @@
                 <article class="donut product__container" data-price="4">
                     <img class="product" src="assets/img/oreo.png" alt="Donut Oreo">
                     <div>
-                        <p class="text brown product__description product__name">Donut Crème Oreo</p>
+                        <p class="text brown product__description product__name">Pop-Oreo</p>
                         <p class="text brown product__taste">Saveur Oreo</p>
                         <p class="text brown product__description product__price">4€</p>
                         <button class="text product__button" type="button">Ajouter au panier !</button>
@@ -103,7 +108,7 @@
                 <article class="boite product__container" data-price="20">
                     <img class="product" src="assets/img/boite.png" alt="Pack des 6 donuts en boutique">
                     <div>
-                        <p class="text brown product__description product__name">Boîte de 6 Donuts</p>
+                        <p class="text brown product__description product__name">Six-Box</p>
                         <p class="text brown product__taste">Les 6 saveurs</p>
                         <p class="text brown product__description product__price">20€</p>
                         <button class="text product__button" type="button">Ajouter au panier !</button>

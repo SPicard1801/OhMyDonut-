@@ -4,10 +4,18 @@
     margin: 0;
 }
 
+input:focus,
+textarea:focus,
+select:focus,
+ion-icon:focus {
+    outline: none;
+}
+
 input,
 textarea,
 button,
 select,
+ion-icon,
 a {
     -webkit-tap-highlight-color: transparent;
 }
@@ -53,24 +61,62 @@ a {
     background-color: var(--cream);
 }
 
-.product__title {
+.products__title {
     font-size: 4rem;
     margin-bottom: 1.25rem;
 }
 
-.products {
+.products__utils {
+    width: 100%;
+    align-self: start;
     display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: center;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.products__search {
+    height: 2rem;
+    width: 30rem;
+    display: flex;
+    align-items: center;
+    margin-left: 10rem;
+    gap: 1rem;
+    font-size: 2.5rem;
+}
+
+.products__search>ion-icon {
+    justify-self: start;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.products__search>ion-icon:focus {
+    outline: none;
+}
+
+#search-icon:hover {
+    transform: scale(1.15) rotate(90deg);
+    color: var(--pink);
+}
+
+.products__input {
+    height: 100%;
+    width: 100%;
+    font-size: 1.5rem;
+    border: solid 2px var(--brown);
+    border-radius: 10px;
     background-color: var(--cream);
 }
 
-.products__filter {
-    width: 100%;
-    align-self: flex-start;
+.products__input:focus {
+    border: solid 2px var(--pink);
+}
+
+.products__filters {
     display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 1.25rem;
 }
 
@@ -78,7 +124,7 @@ a {
     position: relative;
     width: 5%;
     height: 5rem;
-    margin-left: 10rem;
+    margin-right: 10rem;
     text-align: center;
     box-sizing: border-box;
     counter-increment: item;
@@ -94,6 +140,7 @@ a {
     position: relative;
     width: 50px;
     height: 44px;
+    top: 20px;
     background: none;
     border: none;
     appearance: none;
@@ -171,10 +218,18 @@ a {
     transform: translate(-3px, -11px) rotate(45deg);
 }
 
+.filter__price:hover {
+    transform: translateY(-5px);
+}
+
+.filter__pack:hover {
+    transform: translateY(-5px);
+}
+
 .filter__price {
     box-sizing: border-box;
-    width: 15rem;
-    height: 100%;
+    width: 10rem;
+    height: 85%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -182,17 +237,18 @@ a {
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
     gap: 1rem;
-    font-size: 2rem;
+    font-size: 1.5rem;
     text-align: center;
     border: solid var(--brown);
     border-radius: 20px;
     transition: 0.3s;
+    cursor: pointer;
 }
 
 .filter__pack {
     box-sizing: border-box;
-    width: 15rem;
-    height: 100%;
+    width: 10rem;
+    height: 85%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -200,16 +256,26 @@ a {
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
     gap: 1rem;
-    font-size: 2rem;
+    font-size: 1.5rem;
     text-align: center;
     border: solid var(--brown);
     border-radius: 20px;
     transition: 0.3s;
+    cursor: pointer;
 }
 
 .filter__pack--clicked {
     background-color: var(--brown);
     color: var(--cream);
+}
+
+.products {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: var(--cream);
 }
 
 .product__container {
@@ -220,7 +286,20 @@ a {
     align-items: center;
     gap: 1.25rem;
     padding: 1.25rem;
+    margin-bottom: 5rem;
+    border-radius: 10px;
     background-color: var(--cream);
+    transition: 0.3s ease;
+}
+
+.product__container.is-hiding {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
+
+.product__container.is-showing {
+    animation: productAppear 0.3s ease forwards;
 }
 
 .product__container>div {
@@ -236,11 +315,11 @@ a {
 
 .product {
     box-sizing: border-box;
-    width: 25rem;
-    height: 25rem;
+    width: 20rem;
+    height: 20rem;
     object-fit: contain;
     border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px #0000001a;
     overflow: hidden;
     transition: 0.3s;
     background-color: var(--pink);
@@ -248,7 +327,7 @@ a {
 
 .product:hover {
     transform: scale(1.05);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 16px #00000033;
     border: 2px solid var(--brown);
     cursor: pointer;
 }
@@ -288,7 +367,7 @@ a {
 }
 
 .added {
-    animation: rebond 0.5s ease-in-out;
+    animation: bounce 0.5s ease-in-out;
 }
 
 #up-arrow {
@@ -299,12 +378,27 @@ a {
     transform: rotate(180deg);
 }
 
+.left {
+    animation: left 0.5s ease-in-out;
+}
+
 .right {
-    animation: right 0.5s ease-in-out;
+    animation: right 0.5s ease-in-out
 }
 
 .nodisplay {
     display: none;
+}
+
+@keyframes productAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes bounce {
@@ -321,14 +415,30 @@ a {
     }
 }
 
-@keyframes right {
+@keyframes left {
     0% {
-        transform: translateX(-15%);
+        transform: translateX(15%);
         opacity: 0;
     }
 
     50% {
-        transform: translateX(25%);
+        transform: translateX(-25%);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes right {
+    0% {
+        transform: translateX(-5%);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateX(10%);
         opacity: 1;
     }
 
@@ -350,8 +460,16 @@ a {
 }
 
 @media (max-width:970px) {
+    .products__search {
+        width: 20rem;
+    }
+
+    .products__input {
+        font-size: 1rem;
+    }
+
     .item {
-        margin-left: 1.25rem;
+        margin-right: 5rem;
     }
 
     #menu02 {
@@ -394,9 +512,16 @@ a {
     }
 }
 
+@media (max-width:1120px) {
+    .products__input {
+        font-size: 0.75rem;
+    }
+}
+
 @media (max-width:900px) {
-    .item {
-        margin-left: 5rem;
+
+    .products__filters {
+        gap: 0.5rem;
     }
 
     .product__container>div {
@@ -410,11 +535,27 @@ a {
     }
 }
 
-@media (max-width:600px) {
-    .item {
-        margin-left: 1.25rem;
+@media (max-width:750px) {
+    .products__search {
+        margin-left: 3rem;
     }
-    .product__title {
+    .products__input {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width:600px) {
+    .products__search {
+        width: 15rem;
+        font-size: 3rem;
+        margin-left: 1rem;
+    }
+
+    .item {
+        margin-right: 2rem;
+    }
+
+    .products__title {
         font-size: 3rem;
     }
 
